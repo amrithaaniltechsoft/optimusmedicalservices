@@ -24,15 +24,14 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
           {visibleReviews.map((review, index) => (
             <div
               key={review.id ?? `${review.person}-${index}`}
-              className={`flex h-full flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-6 ${
-                index % 4 === 1
-                  ? "lg:translate-y-8"
-                  : index % 4 === 2
-                    ? "lg:translate-y-16"
-                    : index % 4 === 3
-                      ? "lg:translate-y-24"
-                      : ""
-              }`}
+              className={`flex h-full flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-6 ${index % 4 === 1
+                ? "lg:translate-y-8"
+                : index % 4 === 2
+                  ? "lg:translate-y-16"
+                  : index % 4 === 3
+                    ? "lg:translate-y-24"
+                    : ""
+                }`}
             >
               <div>
                 <div className="mb-6 flex items-center justify-between">
@@ -40,11 +39,10 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
                     {[1, 2, 3, 4, 5].map((star) => (
                       <span
                         key={star}
-                        className={`text-lg leading-none ${
-                          star <= review.rating
-                            ? "text-optimus-green"
-                            : "text-optimus-ink/15"
-                        }`}
+                        className={`text-lg leading-none ${star <= review.rating
+                          ? "text-optimus-green"
+                          : "text-optimus-ink/15"
+                          }`}
                       >
                         ★
                       </span>
