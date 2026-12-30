@@ -44,7 +44,11 @@ async function fetchWithRetry(url: string): Promise<Response> {
 
 async function fetchAdminJsonStrict<T>(normalizedPath: string): Promise<T | null> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife({
+    stale: 30,
+    revalidate: 15,
+    expire: 3600,
+  });
 
   const url = `${getAdminBaseUrl()}${normalizedPath}`;
   const existing = inflightRequests.get(url) as Promise<T | null> | undefined;
