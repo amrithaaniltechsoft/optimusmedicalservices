@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -8,6 +11,70 @@ export function ContactSection({
 }: {
   details: ContactDetailsData | null;
 }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setStatus({
+          type: "error",
+          text:
+            data.error ||
+            "Unable to send your enquiry right now. Please try again later.",
+        });
+        return;
+      }
+
+      setStatus({
+        type: "success",
+        text:
+          data.message ||
+          "Thank you for your message. Our team will get back to you shortly.",
+      });
+      setName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+    } catch {
+      setStatus({
+        type: "error",
+        text: "Network error while sending your enquiry. Please try again.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  }
   return (
     <>
       {details ? (
@@ -112,7 +179,10 @@ export function ContactSection({
             />
           </div>
 
-          <form className="rounded-3xl border border-optimus-ink/10 bg-optimus-paper p-8 sm:p-10 lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-3xl border border-optimus-ink/10 bg-optimus-paper p-8 sm:p-10 lg:col-span-7"
+          >
             <h3 className="font-display text-2xl font-semibold text-optimus-ink">
               Send us a message
             </h3>
@@ -120,9 +190,14 @@ export function ContactSection({
               <div className="relative">
                 <input
                   id="contact-name"
+                  name="name"
                   type="text"
+                  required
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  disabled={submitting}
                   placeholder=" "
-                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue"
+                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue disabled:opacity-60"
                 />
                 <label
                   htmlFor="contact-name"
@@ -135,9 +210,14 @@ export function ContactSection({
               <div className="relative">
                 <input
                   id="contact-email"
+                  name="email"
                   type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  disabled={submitting}
                   placeholder=" "
-                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue"
+                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue disabled:opacity-60"
                 />
                 <label
                   htmlFor="contact-email"
@@ -150,9 +230,17 @@ export function ContactSection({
               <div className="relative sm:col-span-2">
                 <input
                   id="contact-phone"
+                  name="phone"
                   type="tel"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  value={phone}
+                  onChange={(event) =>
+                    setPhone(event.target.value.replace(/\D/g, ""))
+                  }
+                  disabled={submitting}
                   placeholder=" "
-                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue"
+                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue disabled:opacity-60"
                 />
                 <label
                   htmlFor="contact-phone"
@@ -165,9 +253,14 @@ export function ContactSection({
               <div className="relative sm:col-span-2">
                 <textarea
                   id="contact-message"
+                  name="message"
                   rows={4}
+                  required
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  disabled={submitting}
                   placeholder=" "
-                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue"
+                  className="peer w-full rounded-xl border border-optimus-ink/15 bg-white px-4 py-3 text-sm text-optimus-ink outline-none transition focus:border-optimus-blue disabled:opacity-60"
                 />
                 <label
                   htmlFor="contact-message"
@@ -177,9 +270,27 @@ export function ContactSection({
                 </label>
               </div>
             </div>
+            {status ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mt-5 rounded-xl border px-4 py-3 text-sm ${
+                  status.type === "success"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-red-200 bg-red-50 text-red-700"
+                }`}
+              >
+                {status.text}
+              </div>
+            ) : null}
             <div className="mt-6">
-              <Button type="submit" variant="secondary" size="md">
-                Submit enquiry
+              <Button
+                type="submit"
+                variant="secondary"
+                size="md"
+                disabled={submitting}
+              >
+                {submitting ? "Sending..." : "Submit enquiry"}
               </Button>
             </div>
           </form>
