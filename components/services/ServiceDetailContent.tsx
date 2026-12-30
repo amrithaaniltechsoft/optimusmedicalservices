@@ -34,7 +34,6 @@ export function ServiceDetailContent({
                   src={service.image}
                   alt={service.title}
                   fill
-                  unoptimized={service.image.startsWith("http")}
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover"
                 />

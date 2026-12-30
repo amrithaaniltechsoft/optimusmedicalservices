@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
@@ -42,9 +43,12 @@ export function News({ articles }: { articles: NewsArticleItem[] }) {
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-optimus-blue-light">
                 {article.image ? (
-                  <div
-                    className="article-image absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: `url('${article.image}')` }}
+                  <Image
+                    src={article.image}
+                    alt={article.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="article-image object-cover"
                   />
                 ) : null}
               </div>

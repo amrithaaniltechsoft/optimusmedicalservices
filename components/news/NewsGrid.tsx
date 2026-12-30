@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import type { NewsArticleItem } from "@/lib/news";
@@ -19,9 +20,12 @@ export function NewsGrid({ articles }: { articles: NewsArticleItem[] }) {
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-optimus-blue-light">
                 {article.image ? (
-                  <div
-                    className="article-image absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${article.image}')` }}
+                  <Image
+                    src={article.image}
+                    alt={article.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="article-image object-cover transition duration-700 group-hover:scale-105"
                   />
                 ) : null}
               </div>

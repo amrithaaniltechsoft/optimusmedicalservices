@@ -28,7 +28,6 @@ export function TrustStrip({
           src={imageSrc}
           alt={imageAlt || heading}
           fill
-          unoptimized={imageSrc.startsWith("http")}
           sizes="100vw"
           className="object-cover"
         />

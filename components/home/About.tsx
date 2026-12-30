@@ -102,7 +102,6 @@ export function About({
                     src={image1Src}
                     alt={title}
                     fill
-                    unoptimized={image1Src.startsWith("http")}
                     sizes="(max-width: 1024px) 60vw, 500px"
                     className="object-cover transition duration-700 hover:scale-105"
                   />
@@ -115,7 +114,6 @@ export function About({
                     src={image2Src}
                     alt={title}
                     fill
-                    unoptimized={image2Src.startsWith("http")}
                     sizes="(max-width: 1024px) 40vw, 350px"
                     className="object-cover transition duration-700 hover:scale-105"
                   />
@@ -128,7 +126,6 @@ export function About({
                     src={image3Src}
                     alt={title}
                     fill
-                    unoptimized={image3Src.startsWith("http")}
                     sizes="(max-width: 1024px) 40vw, 350px"
                     className="object-cover transition duration-700 hover:scale-105"
                   />

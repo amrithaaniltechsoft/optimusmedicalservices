@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { formatShortPhone } from "@/lib/contact";
+import { formatShortPhone } from "@/lib/contact-format";
 
 const navigation = [
   { label: "About Us", href: "/about-us" },
@@ -48,7 +48,7 @@ export function HeaderNav({
                 alt="Optimus Medical Services"
                 width={180}
                 height={70}
-                priority
+                preload
                 className="h-11 w-auto object-contain sm:h-12"
               />
             </Link>

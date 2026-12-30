@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { Button } from "@/components/ui/Button";
-import { formatShortPhone } from "@/lib/contact";
+import { formatShortPhone } from "@/lib/contact-format";
 import type { HeaderServiceLink } from "@/components/global/HeaderNav";
 
 export function FooterContent({

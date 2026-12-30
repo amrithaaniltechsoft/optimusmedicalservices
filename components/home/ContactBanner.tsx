@@ -31,7 +31,6 @@ export function ContactBanner({
                 src={imageSrc}
                 alt={imageAlt || heading}
                 fill
-                unoptimized={imageSrc.startsWith("http")}
                 sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover"
               />

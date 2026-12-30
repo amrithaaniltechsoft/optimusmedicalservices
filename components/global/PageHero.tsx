@@ -22,8 +22,8 @@ export function PageHero({
             src={image}
             alt={title}
             fill
-            priority
-            unoptimized={image.startsWith("http")}
+            preload
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />

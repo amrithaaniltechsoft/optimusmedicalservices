@@ -157,7 +157,6 @@ export function ContactSection({
                   src={details.officeImageSrc}
                   alt={details.officeImageAlt || details.heading}
                   fill
-                  unoptimized={details.officeImageSrc.startsWith("http")}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />

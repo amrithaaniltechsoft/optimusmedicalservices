@@ -22,7 +22,6 @@ export function NewsDetailContent({
                   src={article.image}
                   alt={article.title}
                   fill
-                  unoptimized={article.image.startsWith("http")}
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover"
                 />
@@ -98,9 +97,12 @@ export function NewsDetailContent({
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-optimus-blue-light">
                     {other.image ? (
-                      <div
-                        className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105"
-                        style={{ backgroundImage: `url('${other.image}')` }}
+                      <Image
+                        src={other.image}
+                        alt={other.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition duration-700 group-hover:scale-105"
                       />
                     ) : null}
                   </div>
