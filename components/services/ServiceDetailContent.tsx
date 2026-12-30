@@ -9,35 +9,37 @@ export function ServiceDetailContent({
   relatedServices,
 }: {
   service: ServiceRecord;
-  relatedServices?: ServiceRecord[];
+  relatedServices: ServiceRecord[];
 }) {
-  const imageSrc = service.image || "/about/a1.png";
-
   return (
     <>
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
           <div className="space-y-12 lg:col-span-8">
-            <div>
-              <p className="section-kicker mb-2 text-optimus-muted">Overview</p>
-              <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
-                How we verify {service.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-optimus-muted sm:text-base">
-                {service.overview}
-              </p>
-            </div>
+            {service.overview && (
+              <div>
+                <p className="section-kicker mb-2 text-optimus-muted">Overview</p>
+                <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                  How we verify {service.title}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-optimus-muted sm:text-base">
+                  {service.overview}
+                </p>
+              </div>
+            )}
 
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
-              <Image
-                src={imageSrc}
-                alt={service.title}
-                fill
-                unoptimized={imageSrc.startsWith("http")}
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                className="object-cover"
-              />
-            </div>
+            {service.image ? (
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  unoptimized={service.image.startsWith("http")}
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
 
             {service.highlights.length > 0 && (
               <div className="border-t border-optimus-ink/10 pt-10">

@@ -5,20 +5,16 @@ import { Quote } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import { SteppedConnectorLine } from "@/components/ui/SteppedConnectorLine";
-import {
-  DEFAULT_CUSTOMER_REVIEWS,
-  type CustomerReviewItem,
-} from "@/lib/reviews";
+import type { CustomerReviewItem } from "@/lib/reviews";
 
-export function ReviewsGrid({
-  reviews = DEFAULT_CUSTOMER_REVIEWS,
-}: {
-  reviews?: CustomerReviewItem[];
-}) {
-  const allReviews = reviews.length > 0 ? reviews : DEFAULT_CUSTOMER_REVIEWS;
+export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
   const [visibleCount, setVisibleCount] = useState(8);
-  const visibleReviews = allReviews.slice(0, visibleCount);
-  const hasMore = visibleCount < allReviews.length;
+  const visibleReviews = reviews.slice(0, visibleCount);
+  const hasMore = visibleCount < reviews.length;
+
+  if (reviews.length === 0) {
+    return null;
+  }
 
   return (
     <section className="relative overflow-hidden bg-optimus-paper py-20 sm:py-28">
@@ -28,14 +24,15 @@ export function ReviewsGrid({
           {visibleReviews.map((review, index) => (
             <div
               key={review.id ?? `${review.person}-${index}`}
-              className={`flex h-full flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-6 ${index % 4 === 1
-                ? "lg:translate-y-8"
-                : index % 4 === 2
-                  ? "lg:translate-y-16"
-                  : index % 4 === 3
-                    ? "lg:translate-y-24"
-                    : ""
-                }`}
+              className={`flex h-full flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-6 ${
+                index % 4 === 1
+                  ? "lg:translate-y-8"
+                  : index % 4 === 2
+                    ? "lg:translate-y-16"
+                    : index % 4 === 3
+                      ? "lg:translate-y-24"
+                      : ""
+              }`}
             >
               <div>
                 <div className="mb-6 flex items-center justify-between">
@@ -43,10 +40,11 @@ export function ReviewsGrid({
                     {[1, 2, 3, 4, 5].map((star) => (
                       <span
                         key={star}
-                        className={`text-lg leading-none ${star <= review.rating
-                          ? "text-optimus-green"
-                          : "text-optimus-ink/15"
-                          }`}
+                        className={`text-lg leading-none ${
+                          star <= review.rating
+                            ? "text-optimus-green"
+                            : "text-optimus-ink/15"
+                        }`}
                       >
                         ★
                       </span>

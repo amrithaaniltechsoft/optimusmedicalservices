@@ -1,5 +1,5 @@
 import { fetchAdminJson } from "@/lib/admin-api";
-import { DEFAULT_HERO_DATA, Hero, type HeroProps } from "@/components/home/Hero";
+import { Hero, type HeroProps } from "@/components/home/Hero";
 
 interface HomeBannerResponse {
   banner?: {
@@ -11,25 +11,29 @@ interface HomeBannerResponse {
   } | null;
 }
 
-async function getHomeBanner(): Promise<Required<HeroProps>> {
+async function getHomeBanner(): Promise<HeroProps | null> {
   const data = await fetchAdminJson<HomeBannerResponse>("/api/home-banner");
   const banner = data?.banner;
 
   if (!banner) {
-    return DEFAULT_HERO_DATA;
+    return null;
   }
 
   return {
-    imageSrc: banner.image_url?.trim() || DEFAULT_HERO_DATA.imageSrc,
-    imageAlt: banner.alt_text?.trim() || DEFAULT_HERO_DATA.imageAlt,
-    kicker: banner.kicker?.trim() || DEFAULT_HERO_DATA.kicker,
-    heading: banner.heading?.trim() || DEFAULT_HERO_DATA.heading,
-    description: banner.description?.trim() || DEFAULT_HERO_DATA.description,
+    imageSrc: banner.image_url?.trim() || "",
+    imageAlt: banner.alt_text?.trim() || "",
+    kicker: banner.kicker?.trim() || "",
+    heading: banner.heading?.trim() || "",
+    description: banner.description?.trim() || "",
   };
 }
 
 export async function HomeHero() {
   const banner = await getHomeBanner();
+
+  if (!banner) {
+    return null;
+  }
 
   return <Hero {...banner} />;
 }

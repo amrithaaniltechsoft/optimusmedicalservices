@@ -5,16 +5,14 @@ import { ArrowUpRight } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getServiceIcon } from "@/components/services/ServiceIcons";
-import { servicesData } from "@/data/services";
 import type { ServiceRecord } from "@/lib/services";
 
-export function Services({
-  services = servicesData.slice(0, 6),
-}: {
-  services?: ServiceRecord[];
-}) {
-  const displayServices =
-    services.length > 0 ? services.slice(0, 6) : servicesData.slice(0, 6);
+export function Services({ services }: { services: ServiceRecord[] }) {
+  const displayServices = services.slice(0, 6);
+
+  if (displayServices.length === 0) {
+    return null;
+  }
 
   return (
     <section id="services" className="bg-white py-24 sm:py-32">

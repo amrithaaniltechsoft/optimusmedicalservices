@@ -3,12 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailHero } from "@/components/services/ServiceDetailHero";
 import { ServiceDetailContent } from "@/components/services/ServiceDetailContent";
-import { servicesData } from "@/data/services";
 import { getServiceDetailBySlug } from "@/lib/services";
-
-export function generateStaticParams() {
-  return servicesData.map((service) => ({ slug: service.slug }));
-}
 
 export async function generateMetadata({
   params,

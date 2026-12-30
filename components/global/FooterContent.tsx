@@ -4,19 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { Button } from "@/components/ui/Button";
-import { DEFAULT_CONTACT_DETAILS, formatShortPhone } from "@/lib/contact";
+import { formatShortPhone } from "@/lib/contact";
+import type { HeaderServiceLink } from "@/components/global/HeaderNav";
 
 export function FooterContent({
-  phone = DEFAULT_CONTACT_DETAILS.phone,
-  phoneHref = DEFAULT_CONTACT_DETAILS.phoneHref,
-  email = DEFAULT_CONTACT_DETAILS.email,
-  address = DEFAULT_CONTACT_DETAILS.address,
-  year = 2026,
+  phone,
+  phoneHref,
+  email,
+  address,
+  services = [],
+  year,
 }: {
   phone?: string;
   phoneHref?: string;
   email?: string;
   address?: string;
+  services?: HeaderServiceLink[];
   year?: number;
 }) {
   const displayPhone = formatShortPhone(phone);
@@ -56,11 +59,18 @@ export function FooterContent({
               Services
             </h3>
             <ul className="space-y-3.5 text-md font-bold text-optimus-ink">
-              <li><Link href="/services/cashless-and-reimbursement-claims" className="transition hover:text-optimus-ink">Insurance Claim</Link></li>
-              <li><Link href="/services/retail-policy" className="transition hover:text-optimus-ink">Retail Policy</Link></li>
-              <li><Link href="/services/group-policy" className="transition hover:text-optimus-ink">Group Policy</Link></li>
-              <li><Link href="/services/sme-verification" className="transition hover:text-optimus-ink">SME Verification</Link></li>
-              <li><Link href="/services" className="transition hover:text-optimus-ink">All Services</Link></li>
+              {services.slice(0, 4).map((service) => (
+                <li key={service.href}>
+                  <Link href={service.href} className="transition hover:text-optimus-ink">
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/services" className="transition hover:text-optimus-ink">
+                  All Services
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -91,24 +101,30 @@ export function FooterContent({
               Engage
             </h3>
             <ul className="space-y-3.5 text-md font-bold text-optimus-ink">
-              <li>
-                <a href={phoneHref} className="transition hover:text-optimus-ink">
-                  {displayPhone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${email}`} className="break-all transition hover:text-optimus-ink">
-                  {email}
-                </a>
-              </li>
+              {displayPhone && phoneHref ? (
+                <li>
+                  <a href={phoneHref} className="transition hover:text-optimus-ink">
+                    {displayPhone}
+                  </a>
+                </li>
+              ) : null}
+              {email ? (
+                <li>
+                  <a href={`mailto:${email}`} className="break-all transition hover:text-optimus-ink">
+                    {email}
+                  </a>
+                </li>
+              ) : null}
               <li>
                 <Link href="/contact" className="transition hover:text-optimus-ink">
                   Contact Us
                 </Link>
               </li>
-              <li className="text-md leading-5 text-optimus-ink">
-                {address}
-              </li>
+              {address ? (
+                <li className="text-md leading-5 text-optimus-ink">
+                  {address}
+                </li>
+              ) : null}
             </ul>
 
             <div className="mt-7 flex items-center gap-4">
@@ -128,7 +144,7 @@ export function FooterContent({
 
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-optimus-ink/10 pt-7 text-sm text-optimus-ink/85 md:flex-row md:items-center">
           <p>
-            © {year} Optimus Medical Services | All Rights Reserved.
+            © {year ? `${year} ` : ""}Optimus Medical Services | All Rights Reserved.
           </p>
           <div className="flex flex-wrap gap-6">
             <a

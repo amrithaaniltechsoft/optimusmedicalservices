@@ -36,56 +36,38 @@ export interface AboutStoryData {
   values: string[];
 }
 
-export const DEFAULT_ABOUT_DATA: AboutStoryData = {
-  eyebrow: "The Optimus story",
-  title: "Investigating. Protecting. Delivering Truth.",
-  description:
-    "Established in 2016, Optimus Medical Services embarked on its journey in Kerala, specializing in health insurance medical claim investigations. Initially serving just two Third-Party Administrators (TPAs), we quickly honed our expertise by deploying a team of highly trained doctors and field personnel. This strategic approach allowed us to excel in our domain and expand our clientele within the health insurance sector.",
-  image1Src: "/about/a1.png",
-  image2Src: "/about/a2.png",
-  image3Src: "/about/a3.png",
-  foundationYear: "2016",
-  foundationTitle: "Our foundation",
-  foundationSubtitle: "Built on trust and expertise",
-  values: [
-    "Integrity",
-    "Compliance",
-    "Accuracy",
-    "Detection",
-    "Verification",
-    "Protection",
-  ],
-};
-
-interface AboutProps extends Partial<AboutStoryData> {
+interface AboutProps extends AboutStoryData {
   showReadMore?: boolean;
 }
 
 export function About({
   showReadMore = true,
-  eyebrow = DEFAULT_ABOUT_DATA.eyebrow,
-  title = DEFAULT_ABOUT_DATA.title,
-  description = DEFAULT_ABOUT_DATA.description,
-  image1Src = DEFAULT_ABOUT_DATA.image1Src,
-  image2Src = DEFAULT_ABOUT_DATA.image2Src,
-  image3Src = DEFAULT_ABOUT_DATA.image3Src,
-  foundationYear = DEFAULT_ABOUT_DATA.foundationYear,
-  foundationTitle = DEFAULT_ABOUT_DATA.foundationTitle,
-  foundationSubtitle = DEFAULT_ABOUT_DATA.foundationSubtitle,
-  values = DEFAULT_ABOUT_DATA.values,
+  eyebrow,
+  title,
+  description,
+  image1Src,
+  image2Src,
+  image3Src,
+  foundationYear,
+  foundationTitle,
+  foundationSubtitle,
+  values,
 }: AboutProps) {
-  const displayValues =
-    values.length > 0 ? values : DEFAULT_ABOUT_DATA.values;
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
+    if (values.length <= 1) {
+      return;
+    }
+
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % displayValues.length);
+      setActiveIndex((prev) => (prev + 1) % values.length);
     }, 2400);
     return () => clearInterval(timer);
-  }, [displayValues.length]);
+  }, [values.length]);
 
-  const currentValue = displayValues[activeIndex % displayValues.length];
+  const currentValue =
+    values.length > 0 ? values[activeIndex % values.length] : null;
 
   return (
     <section id="about" className="relative overflow-hidden bg-optimus-paper py-24 sm:py-32">
@@ -98,7 +80,6 @@ export function About({
             description={description}
             centered
           />
-
 
           {showReadMore && (
             <div className="mt-8 flex justify-center">
@@ -113,69 +94,88 @@ export function About({
           offset={24}
           className="relative mx-auto mt-14 max-w-5xl"
         >
-          <div className="grid grid-cols-5 grid-rows-2 gap-4">
-            <div className="relative col-span-3 row-span-2 min-h-[380px] overflow-hidden rounded-tl-[5rem] rounded-br-[3rem] sm:min-h-[440px]">
-              <Image
-                src={image1Src}
-                alt="Medical professionals reviewing health insurance claim records"
-                fill
-                unoptimized={image1Src.startsWith("http")}
-                sizes="(max-width: 1024px) 60vw, 500px"
-                className="object-cover transition duration-700 hover:scale-105"
-              />
-            </div>
+          {(image1Src || image2Src || image3Src) && (
+            <div className="grid grid-cols-5 grid-rows-2 gap-4">
+              {image1Src && (
+                <div className="relative col-span-3 row-span-2 min-h-[380px] overflow-hidden rounded-tl-[5rem] rounded-br-[3rem] sm:min-h-[440px]">
+                  <Image
+                    src={image1Src}
+                    alt={title}
+                    fill
+                    unoptimized={image1Src.startsWith("http")}
+                    sizes="(max-width: 1024px) 60vw, 500px"
+                    className="object-cover transition duration-700 hover:scale-105"
+                  />
+                </div>
+              )}
 
-            <div className="relative col-span-2 min-h-[180px] overflow-hidden rounded-tr-[3rem] sm:min-h-[210px]">
-              <Image
-                src={image2Src}
-                alt="Healthcare claim documentation and verification"
-                fill
-                unoptimized={image2Src.startsWith("http")}
-                sizes="(max-width: 1024px) 40vw, 350px"
-                className="object-cover transition duration-700 hover:scale-105"
-              />
-            </div>
+              {image2Src && (
+                <div className="relative col-span-2 min-h-[180px] overflow-hidden rounded-tr-[3rem] sm:min-h-[210px]">
+                  <Image
+                    src={image2Src}
+                    alt={title}
+                    fill
+                    unoptimized={image2Src.startsWith("http")}
+                    sizes="(max-width: 1024px) 40vw, 350px"
+                    className="object-cover transition duration-700 hover:scale-105"
+                  />
+                </div>
+              )}
 
-            <div className="relative col-span-2 min-h-[180px] overflow-hidden rounded-bl-[3rem] sm:min-h-[210px]">
-              <Image
-                src={image3Src}
-                alt="Optimus investigation and clinical audit team"
-                fill
-                unoptimized={image3Src.startsWith("http")}
-                sizes="(max-width: 1024px) 40vw, 350px"
-                className="object-cover transition duration-700 hover:scale-105"
-              />
+              {image3Src && (
+                <div className="relative col-span-2 min-h-[180px] overflow-hidden rounded-bl-[3rem] sm:min-h-[210px]">
+                  <Image
+                    src={image3Src}
+                    alt={title}
+                    fill
+                    unoptimized={image3Src.startsWith("http")}
+                    sizes="(max-width: 1024px) 40vw, 350px"
+                    className="object-cover transition duration-700 hover:scale-105"
+                  />
+                </div>
+              )}
             </div>
-          </div>
+          )}
 
-          <div className="absolute -bottom-6 left-4 flex items-center gap-4 rounded-r-2xl bg-optimus-navy px-6 py-4 text-white sm:left-8">
-            <div className="text-4xl font-semibold text-white sm:text-5xl">
-              {foundationYear}
+          {(foundationYear || foundationTitle || foundationSubtitle) && (
+            <div className="absolute -bottom-6 left-4 flex items-center gap-4 rounded-r-2xl bg-optimus-navy px-6 py-4 text-white sm:left-8">
+              {foundationYear && (
+                <div className="text-4xl font-semibold text-white sm:text-5xl">
+                  {foundationYear}
+                </div>
+              )}
+              <div>
+                {foundationTitle && (
+                  <p className="text-sm font-semibold">{foundationTitle}</p>
+                )}
+                {foundationSubtitle && (
+                  <p className="mt-0.5 text-xs text-white/65">
+                    {foundationSubtitle}
+                  </p>
+                )}
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-semibold">{foundationTitle}</p>
-              <p className="mt-0.5 text-xs text-white/65">
-                {foundationSubtitle}
-              </p>
+          )}
+
+          {currentValue && (
+            <div className="absolute -bottom-6 right-4 z-10 min-w-[230px] rounded-2xl border border-white/60 bg-white/80 px-6 py-4 shadow-lg backdrop-blur-md sm:-right-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentValue}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3 }}
+                  className="flex items-center gap-3.5"
+                >
+                  <OptimusCrossIcon />
+                  <span className="font-display text-xl font-semibold text-optimus-ink sm:text-2xl">
+                    {currentValue}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
-          <div className="absolute -bottom-6 right-4 z-10 min-w-[230px] rounded-2xl border border-white/60 bg-white/80 px-6 py-4 shadow-lg backdrop-blur-md sm:-right-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentValue}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
-                className="flex items-center gap-3.5"
-              >
-                <OptimusCrossIcon />
-                <span className="font-display text-xl font-semibold text-optimus-ink sm:text-2xl">
-                  {currentValue}
-                </span>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          )}
         </ScrollParallax>
       </div>
     </section>

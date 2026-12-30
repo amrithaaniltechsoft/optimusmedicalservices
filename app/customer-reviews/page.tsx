@@ -6,11 +6,7 @@ import { HomeContactBanner } from "@/components/home/HomeContactBanner";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getPageMetadata("customer-reviews", {
-    title: "Customer Reviews",
-    description:
-      "Hear from insurance partners and TPAs who trust Optimus Medical Services for medical claims verification.",
-  });
+  return getPageMetadata("customer-reviews");
 }
 
 export default function CustomerReviewsPage() {
@@ -21,13 +17,7 @@ export default function CustomerReviewsPage() {
           <section className="min-h-[540px] bg-optimus-navy pb-14 pt-36 sm:min-h-[620px] sm:pb-16 sm:pt-44" />
         }
       >
-        <DynamicPageHero
-          pageKey="customer-reviews"
-          eyebrow="Client experiences"
-          title="Hear from those who trust us."
-          description="Discover how Optimus Medical Insurance Investigation Services has delivered reliability, accuracy, and peace of mind to our valued clients."
-          image="/hero/reviews-hero.jpg"
-        />
+        <DynamicPageHero pageKey="customer-reviews" />
       </Suspense>
       <Suspense
         fallback={

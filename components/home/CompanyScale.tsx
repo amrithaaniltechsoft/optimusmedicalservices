@@ -19,20 +19,6 @@ export interface CompanyScaleData {
   stats: CompanyScaleStat[];
 }
 
-export const DEFAULT_COMPANY_SCALE_DATA: CompanyScaleData = {
-  eyebrow: "Growing with purpose",
-  title: "Scaling up with purpose and vision.",
-  description:
-    "In our early years, our operations were confined to Kerala. However, within just two years, our proficiency and innovative methodologies attracted the attention of insurance companies, prompting invitations to extend our services to Tamil Nadu, Karnataka, Andhra Pradesh, and Telangana.",
-  buttonLabel: "Learn more about us",
-  stats: [
-    { target: 2016, suffix: "", label: "Founding year" },
-    { target: 29, suffix: "", label: "Insurance partnerships" },
-    { target: 16, suffix: "", label: "States covered · Decade of experience" },
-    { target: 35, suffix: "", label: "Professional doctors" },
-  ],
-};
-
 function AnimatedStatNumber({ target, suffix }: { target: number; suffix: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
@@ -93,15 +79,12 @@ function StatAbstractIcon({ index }: { index: number }) {
 }
 
 export function CompanyScale({
-  eyebrow = DEFAULT_COMPANY_SCALE_DATA.eyebrow,
-  title = DEFAULT_COMPANY_SCALE_DATA.title,
-  description = DEFAULT_COMPANY_SCALE_DATA.description,
-  buttonLabel = DEFAULT_COMPANY_SCALE_DATA.buttonLabel,
-  stats = DEFAULT_COMPANY_SCALE_DATA.stats,
-}: Partial<CompanyScaleData>) {
-  const displayStats =
-    stats.length > 0 ? stats : DEFAULT_COMPANY_SCALE_DATA.stats;
-
+  eyebrow,
+  title,
+  description,
+  buttonLabel,
+  stats,
+}: CompanyScaleData) {
   return (
     <section className="relative overflow-hidden bg-optimus-navy py-24 text-white sm:py-32">
       <div className="absolute -right-40 -top-40 size-[500px] rounded-full border border-white/10" />
@@ -112,41 +95,49 @@ export function CompanyScale({
       <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         <ScrollParallax offset={14} className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="section-kicker mb-5 !text-white">
-              {eyebrow}
-            </p>
+            {eyebrow && (
+              <p className="section-kicker mb-5 !text-white">
+                {eyebrow}
+              </p>
+            )}
             <h2 className="font-display text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               {title}
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-7 lg:max-w-md lg:items-end lg:text-right">
-            <p className="text-sm leading-6 text-white/75">
-              {description}
-            </p>
+            {description && (
+              <p className="text-sm leading-6 text-white/75">
+                {description}
+              </p>
+            )}
 
-            <Button href="/about-us" variant="primary" size="md">
-              {buttonLabel}
-            </Button>
+            {buttonLabel && (
+              <Button href="/about-us" variant="primary" size="md">
+                {buttonLabel}
+              </Button>
+            )}
           </div>
         </ScrollParallax>
 
-        <ScrollParallax offset={22} className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-          {displayStats.map((stat, index) => (
-            <div
-              key={`${stat.label}-${index}`}
-              className={`relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-white/20 p-7 ${
-                index % 4 === 0 || index % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"
-              }`}
-            >
-              <StatAbstractIcon index={index} />
-              <AnimatedStatNumber target={stat.target} suffix={stat.suffix} />
-              <p className="relative mt-10 text-lg leading-6 text-white/70">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </ScrollParallax>
+        {stats.length > 0 && (
+          <ScrollParallax offset={22} className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            {stats.map((stat, index) => (
+              <div
+                key={`${stat.label}-${index}`}
+                className={`relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-white/20 p-7 ${
+                  index % 4 === 0 || index % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"
+                }`}
+              >
+                <StatAbstractIcon index={index} />
+                <AnimatedStatNumber target={stat.target} suffix={stat.suffix} />
+                <p className="relative mt-10 text-lg leading-6 text-white/70">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </ScrollParallax>
+        )}
       </div>
     </section>
   );

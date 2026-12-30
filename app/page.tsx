@@ -11,13 +11,7 @@ import { HomeContactBanner } from "@/components/home/HomeContactBanner";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getPageMetadata("home", {
-    title: {
-      absolute: "Optimus Medical Services | Claims Verification & Investigation",
-    },
-    description:
-      "Established in 2016, Optimus Medical Services specializes in health insurance medical claim investigations, claims verification and investigation services.",
-  });
+  return getPageMetadata("home");
 }
 
 export default function Home() {

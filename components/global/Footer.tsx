@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { getContactDetails } from "@/lib/contact";
+import { getServicesList } from "@/lib/services";
 import { FooterContent } from "@/components/global/FooterContent";
 
 async function getCurrentYear() {
@@ -10,17 +11,22 @@ async function getCurrentYear() {
 }
 
 async function FooterWithContact() {
-  const [details, year] = await Promise.all([
+  const [details, services, year] = await Promise.all([
     getContactDetails(),
+    getServicesList(),
     getCurrentYear(),
   ]);
 
   return (
     <FooterContent
-      phone={details.phone}
-      phoneHref={details.phoneHref}
-      email={details.email}
-      address={details.address}
+      phone={details?.phone}
+      phoneHref={details?.phoneHref}
+      email={details?.email}
+      address={details?.address}
+      services={services.map((service) => ({
+        label: service.title,
+        href: `/services/${service.slug}`,
+      }))}
       year={year}
     />
   );

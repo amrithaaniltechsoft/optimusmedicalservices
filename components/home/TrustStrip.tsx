@@ -12,37 +12,27 @@ export interface TrustStripData {
   card2Description: string;
 }
 
-export const DEFAULT_TRUST_STRIP_DATA: TrustStripData = {
-  heading: "Behind every valid claim is a trusted investigation.",
-  imageSrc: "/banner/b1.png",
-  imageAlt: "Medical investigation team across South India",
-  card1Title: "Our greatest asset",
-  card1Description:
-    "Our workforce consists of 30 to 35 proficient doctors and 150 to 200 field investigators.",
-  card2Title: "Strengthening trust across South India",
-  card2Description:
-    "Our services now extend across Tamil Nadu, Karnataka, Andhra Pradesh, and Telangana.",
-};
-
 export function TrustStrip({
-  heading = DEFAULT_TRUST_STRIP_DATA.heading,
-  imageSrc = DEFAULT_TRUST_STRIP_DATA.imageSrc,
-  imageAlt = DEFAULT_TRUST_STRIP_DATA.imageAlt,
-  card1Title = DEFAULT_TRUST_STRIP_DATA.card1Title,
-  card1Description = DEFAULT_TRUST_STRIP_DATA.card1Description,
-  card2Title = DEFAULT_TRUST_STRIP_DATA.card2Title,
-  card2Description = DEFAULT_TRUST_STRIP_DATA.card2Description,
-}: Partial<TrustStripData>) {
+  heading,
+  imageSrc,
+  imageAlt,
+  card1Title,
+  card1Description,
+  card2Title,
+  card2Description,
+}: TrustStripData) {
   return (
     <section className="relative min-h-[560px] overflow-hidden bg-optimus-navy py-16 text-white sm:py-20">
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        fill
-        unoptimized={imageSrc.startsWith("http")}
-        sizes="100vw"
-        className="object-cover"
-      />
+      {imageSrc ? (
+        <Image
+          src={imageSrc}
+          alt={imageAlt || heading}
+          fill
+          unoptimized={imageSrc.startsWith("http")}
+          sizes="100vw"
+          className="object-cover"
+        />
+      ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/35" />
 
       <div className="relative mx-auto flex min-h-[440px] max-w-7xl flex-col justify-between gap-16 px-6 sm:px-10 lg:px-14">

@@ -16,27 +16,24 @@ interface SeoApiResponse {
   } | null;
 }
 
-export async function getPageMetadata(
-  pageKey: string,
-  fallback: Metadata,
-): Promise<Metadata> {
+export async function getPageMetadata(pageKey: string): Promise<Metadata> {
   const data = await fetchAdminJson<SeoApiResponse>(
     `/api/seo/${encodeURIComponent(pageKey)}`,
   );
   const seo = data?.seo;
 
   if (!seo) {
-    return fallback;
+    return {};
   }
 
   const metaTitle = seo.meta_title?.trim();
-  const resolvedTitle: Metadata["title"] = metaTitle
+  const resolvedTitle: Metadata["title"] | undefined = metaTitle
     ? pageKey === "home" || metaTitle.includes("Optimus Medical Services")
       ? { absolute: metaTitle }
       : metaTitle
-    : fallback.title;
+    : undefined;
 
-  const description = seo.meta_description?.trim() || fallback.description;
+  const description = seo.meta_description?.trim() || undefined;
 
   const parsedKeywords = seo.meta_keywords
     ?.split(",")
@@ -47,22 +44,21 @@ export async function getPageMetadata(
     .toLowerCase()
     .split(",")
     .map((item) => item.trim());
-  const robots: Metadata["robots"] =
+  const robots: Metadata["robots"] | undefined =
     robotsTokens.length > 0 && robotsTokens[0]
       ? {
           index: !robotsTokens.includes("noindex"),
           follow: !robotsTokens.includes("nofollow"),
         }
-      : fallback.robots;
+      : undefined;
 
   const ogTitle = seo.og_title?.trim() || metaTitle;
-  const ogDescription = seo.og_description?.trim() || (typeof description === "string" ? description : undefined);
+  const ogDescription = seo.og_description?.trim() || description;
   const ogImageUrl = seo.og_image_url?.trim();
 
   return {
-    ...fallback,
-    title: resolvedTitle,
-    description,
+    ...(resolvedTitle ? { title: resolvedTitle } : {}),
+    ...(description ? { description } : {}),
     ...(parsedKeywords && parsedKeywords.length > 0
       ? { keywords: parsedKeywords }
       : {}),
@@ -72,13 +68,12 @@ export async function getPageMetadata(
     ...(ogTitle || ogDescription || ogImageUrl
       ? {
           openGraph: {
-            ...(typeof fallback.openGraph === "object" ? fallback.openGraph : {}),
             ...(ogTitle ? { title: ogTitle } : {}),
             ...(ogDescription ? { description: ogDescription } : {}),
             ...(ogImageUrl ? { images: [{ url: ogImageUrl }] } : {}),
           },
         }
       : {}),
-    robots,
+    ...(robots ? { robots } : {}),
   };
 }

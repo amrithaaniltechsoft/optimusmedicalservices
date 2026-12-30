@@ -1,12 +1,15 @@
+import { cache } from "react";
 import { fetchAdminJson } from "@/lib/admin-api";
-import {
-  getServiceBySlug,
-  servicesData,
-  type ServiceItem,
-} from "@/data/services";
 
-export interface ServiceRecord extends ServiceItem {
-  image?: string;
+export interface ServiceRecord {
+  slug: string;
+  number: string;
+  title: string;
+  shortDescription: string;
+  overview: string;
+  image: string;
+  highlights: string[];
+  process: { step: string; detail: string }[];
   metaTitle?: string | null;
   metaDescription?: string | null;
   metaKeywords?: string | null;
@@ -52,7 +55,7 @@ function mapApiService(item: ApiService, index: number): ServiceRecord | null {
     title,
     shortDescription: item.short_description?.trim() || "",
     overview: item.overview?.trim() || "",
-    image: item.image_url?.trim() || "/about/a1.png",
+    image: item.image_url?.trim() || "",
     highlights: (item.highlights ?? []).map((h) => h.trim()).filter(Boolean),
     process: (item.process ?? [])
       .filter((p) => p?.step?.trim())
@@ -66,18 +69,16 @@ function mapApiService(item: ApiService, index: number): ServiceRecord | null {
   };
 }
 
-export async function getServicesList(): Promise<ServiceRecord[]> {
+export const getServicesList = cache(async (): Promise<ServiceRecord[]> => {
   const data = await fetchAdminJson<ServicesListResponse>("/api/services");
   if (!data?.services) {
-    return servicesData;
+    return [];
   }
 
-  const mapped = data.services
+  return data.services
     .map((item, idx) => mapApiService(item, idx))
     .filter((item): item is ServiceRecord => item !== null);
-
-  return mapped.length > 0 ? mapped : servicesData;
-}
+});
 
 export async function getServiceDetailBySlug(slug: string): Promise<{
   service: ServiceRecord | null;
@@ -87,20 +88,14 @@ export async function getServiceDetailBySlug(slug: string): Promise<{
     `/api/services/${encodeURIComponent(slug)}`,
   );
 
-  if (data) {
-    const service = data.service ? mapApiService(data.service, 0) : null;
-    const related = (data.related ?? [])
-      .map((item, idx) => mapApiService(item, idx))
-      .filter((item): item is ServiceRecord => item !== null);
-
-    return { service, related };
+  if (!data) {
+    return { service: null, related: [] };
   }
 
-  const fallback = getServiceBySlug(slug) ?? null;
-  const fallbackRelated = servicesData.filter((item) => item.slug !== slug);
+  const service = data.service ? mapApiService(data.service, 0) : null;
+  const related = (data.related ?? [])
+    .map((item, idx) => mapApiService(item, idx))
+    .filter((item): item is ServiceRecord => item !== null);
 
-  return {
-    service: fallback,
-    related: fallbackRelated,
-  };
+  return { service, related };
 }

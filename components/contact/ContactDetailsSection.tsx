@@ -4,5 +4,5 @@ import { ContactSection } from "@/components/contact/ContactSection";
 export async function ContactDetailsSection() {
   const details = await getContactDetails();
 
-  return <ContactSection {...details} />;
+  return <ContactSection details={details} />;
 }

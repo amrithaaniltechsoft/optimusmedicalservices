@@ -5,11 +5,7 @@ import { ContactDetailsSection } from "@/components/contact/ContactDetailsSectio
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getPageMetadata("contact", {
-    title: "Contact Us",
-    description:
-      "Connect with Optimus Medical Services in Kochi, Kerala for health insurance claims investigation and verification.",
-  });
+  return getPageMetadata("contact");
 }
 
 export default function ContactPage() {
@@ -20,13 +16,7 @@ export default function ContactPage() {
           <section className="min-h-[540px] bg-optimus-navy pb-14 pt-36 sm:min-h-[620px] sm:pb-16 sm:pt-44" />
         }
       >
-        <DynamicPageHero
-          pageKey="contact"
-          eyebrow="Get in touch"
-          title="Let's start a conversation."
-          description="Connect with our team to discuss your medical claims investigation and verification requirements."
-          image="/hero/contact-hero.jpg"
-        />
+        <DynamicPageHero pageKey="contact" />
       </Suspense>
       <Suspense
         fallback={

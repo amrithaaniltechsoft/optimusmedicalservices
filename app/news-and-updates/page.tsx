@@ -6,11 +6,7 @@ import { HomeContactBanner } from "@/components/home/HomeContactBanner";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getPageMetadata("news-and-updates", {
-    title: "News & Updates",
-    description:
-      "Perspectives on medical claims, insurance investigation, and the evolving healthcare landscape.",
-  });
+  return getPageMetadata("news-and-updates");
 }
 
 export default function NewsAndUpdatesPage() {
@@ -21,13 +17,7 @@ export default function NewsAndUpdatesPage() {
           <section className="min-h-[540px] bg-optimus-navy pb-14 pt-36 sm:min-h-[620px] sm:pb-16 sm:pt-44" />
         }
       >
-        <DynamicPageHero
-          pageKey="news-and-updates"
-          eyebrow="Knowledge and insights"
-          title="News & Updates."
-          description="Perspectives on medical claims, insurance investigation, and the evolving healthcare landscape."
-          image="/hero/news-hero.jpg"
-        />
+        <DynamicPageHero pageKey="news-and-updates" />
       </Suspense>
       <Suspense
         fallback={<section className="min-h-[520px] bg-white py-20 sm:py-28" />}

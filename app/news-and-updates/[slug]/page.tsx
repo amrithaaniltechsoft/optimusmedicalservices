@@ -3,12 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NewsDetailHero } from "@/components/news/NewsDetailHero";
 import { NewsDetailContent } from "@/components/news/NewsDetailContent";
-import { newsData } from "@/data/news";
 import { getNewsArticleBySlug } from "@/lib/news";
-
-export function generateStaticParams() {
-  return newsData.map((article) => ({ slug: article.slug }));
-}
 
 export async function generateMetadata({
   params,

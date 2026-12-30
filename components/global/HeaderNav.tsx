@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { DEFAULT_CONTACT_DETAILS, formatShortPhone } from "@/lib/contact";
+import { formatShortPhone } from "@/lib/contact";
 
 const navigation = [
   { label: "About Us", href: "/about-us" },
@@ -16,21 +16,19 @@ const navigation = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-const serviceLinks = [
-  { label: "Cashless & Reimbursement Claims", href: "/services/cashless-and-reimbursement-claims" },
-  { label: "Retail Policy", href: "/services/retail-policy" },
-  { label: "Group Policy", href: "/services/group-policy" },
-  { label: "Personal Accident Policy", href: "/services/personal-accident-policy" },
-  { label: "Critical Illness Policy", href: "/services/critical-illness-policy" },
-  { label: "SME Verification", href: "/services/sme-verification" },
-];
+export interface HeaderServiceLink {
+  label: string;
+  href: string;
+}
 
 export function HeaderNav({
-  phone = DEFAULT_CONTACT_DETAILS.phone,
-  phoneHref = DEFAULT_CONTACT_DETAILS.phoneHref,
+  phone,
+  phoneHref,
+  services = [],
 }: {
   phone?: string;
   phoneHref?: string;
+  services?: HeaderServiceLink[];
 }) {
   const [open, setOpen] = useState(false);
   const displayPhone = formatShortPhone(phone);
@@ -57,7 +55,7 @@ export function HeaderNav({
 
             <nav className="hidden items-center gap-7 lg:flex">
               {navigation.map((item) =>
-                item.label === "Services" ? (
+                item.label === "Services" && services.length > 0 ? (
                   <div key={item.label} className="group relative">
                     <Link
                       href={item.href}
@@ -71,7 +69,7 @@ export function HeaderNav({
                     </Link>
                     <div className="pointer-events-none invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
                       <div className="w-64 rounded-2xl border border-white/10 bg-optimus-ink p-2 shadow-xl backdrop-blur-2xl">
-                        {serviceLinks.map((service) => (
+                        {services.map((service) => (
                           <Link
                             key={service.href}
                             href={service.href}
@@ -97,22 +95,24 @@ export function HeaderNav({
           </div>
 
           <div className="hidden items-center gap-5 lg:flex">
-            <a
-              href={phoneHref}
-              className="group flex items-center gap-3 rounded-xl border border-white/15 px-3 py-1.5 pr-3 transition hover:border-white/30 hover:bg-white/10"
-            >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-optimus-green text-white transition-transform duration-200 group-hover:scale-105">
-                <PhoneCall size={15} />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-sm font-semibold text-white">
-                  {displayPhone}
+            {displayPhone && phoneHref ? (
+              <a
+                href={phoneHref}
+                className="group flex items-center gap-3 rounded-xl border border-white/15 px-3 py-1.5 pr-3 transition hover:border-white/30 hover:bg-white/10"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-optimus-green text-white transition-transform duration-200 group-hover:scale-105">
+                  <PhoneCall size={15} />
                 </span>
-                <span className="flex items-center gap-1.5 text-[11px] text-white/70">
-                  We are online 24/7
+                <span className="flex flex-col leading-tight">
+                  <span className="text-sm font-semibold text-white">
+                    {displayPhone}
+                  </span>
+                  <span className="flex items-center gap-1.5 text-[11px] text-white/70">
+                    We are online 24/7
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            ) : null}
 
             <Button href="/contact" variant="primary" size="md">
               Get a free quote

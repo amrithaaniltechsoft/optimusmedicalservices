@@ -4,16 +4,14 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { newsData } from "@/data/news";
 import type { NewsArticleItem } from "@/lib/news";
 
-export function News({
-  articles = newsData.slice(0, 4),
-}: {
-  articles?: NewsArticleItem[];
-}) {
-  const displayArticles =
-    articles.length > 0 ? articles.slice(0, 4) : newsData.slice(0, 4);
+export function News({ articles }: { articles: NewsArticleItem[] }) {
+  const displayArticles = articles.slice(0, 4);
+
+  if (displayArticles.length === 0) {
+    return null;
+  }
 
   return (
     <section id="news" className="bg-white py-24 sm:py-32">
@@ -43,10 +41,12 @@ export function News({
               className="article-card group block"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-optimus-blue-light">
-                <div
-                  className="article-image absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: `url('${article.image}')` }}
-                />
+                {article.image ? (
+                  <div
+                    className="article-image absolute inset-0 bg-cover bg-center"
+                    style={{ backgroundImage: `url('${article.image}')` }}
+                  />
+                ) : null}
               </div>
 
               <div className="px-1 pt-5">

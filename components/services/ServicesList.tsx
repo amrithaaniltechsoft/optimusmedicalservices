@@ -4,15 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import { SteppedConnectorLine } from "@/components/ui/SteppedConnectorLine";
 import { getServiceIcon } from "@/components/services/ServiceIcons";
-import { servicesData } from "@/data/services";
 import type { ServiceRecord } from "@/lib/services";
 
-export function ServicesList({
-  services = servicesData,
-}: {
-  services?: ServiceRecord[];
-}) {
-  const displayServices = services.length > 0 ? services : servicesData;
+export function ServicesList({ services }: { services: ServiceRecord[] }) {
+  if (services.length === 0) {
+    return null;
+  }
 
   return (
     <section className="relative overflow-hidden bg-white py-20 sm:py-28">
@@ -20,7 +17,7 @@ export function ServicesList({
       <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         <ScrollParallax offset={18}>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {displayServices.map((service) => {
+            {services.map((service) => {
               const Icon = getServiceIcon(service.number);
               return (
                 <a

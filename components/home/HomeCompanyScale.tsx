@@ -1,7 +1,6 @@
 import { fetchAdminJson } from "@/lib/admin-api";
 import {
   CompanyScale,
-  DEFAULT_COMPANY_SCALE_DATA,
   type CompanyScaleData,
   type CompanyScaleStat,
 } from "@/components/home/CompanyScale";
@@ -20,12 +19,12 @@ interface CompanyScaleResponse {
   } | null;
 }
 
-async function getCompanyScale(): Promise<CompanyScaleData> {
+async function getCompanyScale(): Promise<CompanyScaleData | null> {
   const data = await fetchAdminJson<CompanyScaleResponse>("/api/company-scale");
   const scale = data?.scale;
 
   if (!scale) {
-    return DEFAULT_COMPANY_SCALE_DATA;
+    return null;
   }
 
   const stats: CompanyScaleStat[] = (scale.stats ?? [])
@@ -37,18 +36,20 @@ async function getCompanyScale(): Promise<CompanyScaleData> {
     }));
 
   return {
-    eyebrow: scale.eyebrow?.trim() || DEFAULT_COMPANY_SCALE_DATA.eyebrow,
-    title: scale.title?.trim() || DEFAULT_COMPANY_SCALE_DATA.title,
-    description:
-      scale.description?.trim() || DEFAULT_COMPANY_SCALE_DATA.description,
-    buttonLabel:
-      scale.button_label?.trim() || DEFAULT_COMPANY_SCALE_DATA.buttonLabel,
-    stats: stats.length > 0 ? stats : DEFAULT_COMPANY_SCALE_DATA.stats,
+    eyebrow: scale.eyebrow?.trim() || "",
+    title: scale.title?.trim() || "",
+    description: scale.description?.trim() || "",
+    buttonLabel: scale.button_label?.trim() || "",
+    stats,
   };
 }
 
 export async function HomeCompanyScale() {
   const scale = await getCompanyScale();
+
+  if (!scale) {
+    return null;
+  }
 
   return <CompanyScale {...scale} />;
 }

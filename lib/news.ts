@@ -1,7 +1,14 @@
 import { fetchAdminJson } from "@/lib/admin-api";
-import { getNewsBySlug, newsData, type NewsArticle } from "@/data/news";
 
-export interface NewsArticleItem extends NewsArticle {
+export interface NewsArticleItem {
+  slug: string;
+  title: string;
+  category: string;
+  date: string;
+  image: string;
+  excerpt: string;
+  paragraphs: string[];
+  keyTakeaways: string[];
   metaTitle?: string | null;
   metaDescription?: string | null;
   metaKeywords?: string | null;
@@ -31,9 +38,6 @@ interface NewsDetailResponse {
   related?: ApiNewsArticle[] | null;
 }
 
-const DEFAULT_ARTICLE_IMAGE =
-  "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1100&q=85";
-
 function mapApiArticle(item: ApiNewsArticle): NewsArticleItem | null {
   const slug = item.slug?.trim();
   const title = item.title?.trim();
@@ -44,9 +48,9 @@ function mapApiArticle(item: ApiNewsArticle): NewsArticleItem | null {
   return {
     slug,
     title,
-    category: item.category?.trim() || "Insights",
+    category: item.category?.trim() || "",
     date: item.date?.trim() || "",
-    image: item.image_url?.trim() || DEFAULT_ARTICLE_IMAGE,
+    image: item.image_url?.trim() || "",
     excerpt: item.excerpt?.trim() || "",
     paragraphs: (item.paragraphs ?? []).map((p) => p.trim()).filter(Boolean),
     keyTakeaways: (item.key_takeaways ?? [])
@@ -61,14 +65,12 @@ function mapApiArticle(item: ApiNewsArticle): NewsArticleItem | null {
 export async function getNewsArticles(): Promise<NewsArticleItem[]> {
   const data = await fetchAdminJson<NewsListResponse>("/api/news-events");
   if (!data?.articles) {
-    return newsData;
+    return [];
   }
 
-  const mapped = data.articles
+  return data.articles
     .map(mapApiArticle)
     .filter((item): item is NewsArticleItem => item !== null);
-
-  return mapped.length > 0 ? mapped : newsData;
 }
 
 export async function getNewsArticleBySlug(slug: string): Promise<{
@@ -79,22 +81,14 @@ export async function getNewsArticleBySlug(slug: string): Promise<{
     `/api/news-events/${encodeURIComponent(slug)}`,
   );
 
-  if (data) {
-    const article = data.article ? mapApiArticle(data.article) : null;
-    const related = (data.related ?? [])
-      .map(mapApiArticle)
-      .filter((item): item is NewsArticleItem => item !== null);
-
-    return { article, related };
+  if (!data) {
+    return { article: null, related: [] };
   }
 
-  const fallback = getNewsBySlug(slug) ?? null;
-  const fallbackRelated = newsData
-    .filter((item) => item.slug !== slug)
-    .slice(0, 4);
+  const article = data.article ? mapApiArticle(data.article) : null;
+  const related = (data.related ?? [])
+    .map(mapApiArticle)
+    .filter((item): item is NewsArticleItem => item !== null);
 
-  return {
-    article: fallback,
-    related: fallbackRelated,
-  };
+  return { article, related };
 }

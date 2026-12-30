@@ -13,17 +13,9 @@ interface PageHeroResponse {
 
 export async function DynamicPageHero({
   pageKey,
-  eyebrow,
-  title,
-  description,
-  image,
   rightSlot,
 }: {
   pageKey: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  image?: string;
   rightSlot?: ReactNode;
 }) {
   const data = await fetchAdminJson<PageHeroResponse>(
@@ -31,12 +23,16 @@ export async function DynamicPageHero({
   );
   const hero = data?.hero;
 
+  if (!hero) {
+    return null;
+  }
+
   return (
     <PageHero
-      eyebrow={hero?.eyebrow?.trim() || eyebrow}
-      title={hero?.title?.trim() || title}
-      description={hero?.description?.trim() || description}
-      image={hero?.image_url?.trim() || image}
+      eyebrow={hero.eyebrow?.trim() || ""}
+      title={hero.title?.trim() || ""}
+      description={hero.description?.trim() || ""}
+      image={hero.image_url?.trim() || undefined}
       rightSlot={rightSlot}
     />
   );

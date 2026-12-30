@@ -1,7 +1,6 @@
 import { fetchAdminJson } from "@/lib/admin-api";
 import {
   ContactBanner,
-  DEFAULT_CONTACT_BANNER_DATA,
   type ContactBannerData,
 } from "@/components/home/ContactBanner";
 
@@ -17,31 +16,32 @@ interface ContactBannerResponse {
   } | null;
 }
 
-async function getContactBanner(): Promise<ContactBannerData> {
+async function getContactBanner(): Promise<ContactBannerData | null> {
   const data =
     await fetchAdminJson<ContactBannerResponse>("/api/contact-banner");
   const banner = data?.contact_banner;
 
   if (!banner) {
-    return DEFAULT_CONTACT_BANNER_DATA;
+    return null;
   }
 
   return {
-    eyebrow: banner.eyebrow?.trim() || DEFAULT_CONTACT_BANNER_DATA.eyebrow,
-    heading: banner.heading?.trim() || DEFAULT_CONTACT_BANNER_DATA.heading,
-    description:
-      banner.description?.trim() || DEFAULT_CONTACT_BANNER_DATA.description,
-    buttonLabel:
-      banner.button_label?.trim() || DEFAULT_CONTACT_BANNER_DATA.buttonLabel,
-    buttonHref:
-      banner.button_href?.trim() || DEFAULT_CONTACT_BANNER_DATA.buttonHref,
-    imageSrc: banner.image_url?.trim() || DEFAULT_CONTACT_BANNER_DATA.imageSrc,
-    imageAlt: banner.image_alt?.trim() || DEFAULT_CONTACT_BANNER_DATA.imageAlt,
+    eyebrow: banner.eyebrow?.trim() || "",
+    heading: banner.heading?.trim() || "",
+    description: banner.description?.trim() || "",
+    buttonLabel: banner.button_label?.trim() || "",
+    buttonHref: banner.button_href?.trim() || "",
+    imageSrc: banner.image_url?.trim() || "",
+    imageAlt: banner.image_alt?.trim() || "",
   };
 }
 
 export async function HomeContactBanner() {
   const banner = await getContactBanner();
+
+  if (!banner) {
+    return null;
+  }
 
   return <ContactBanner {...banner} />;
 }

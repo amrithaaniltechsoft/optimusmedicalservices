@@ -1,9 +1,5 @@
 import { fetchAdminJson } from "@/lib/admin-api";
-import {
-  About,
-  DEFAULT_ABOUT_DATA,
-  type AboutStoryData,
-} from "@/components/home/About";
+import { About, type AboutStoryData } from "@/components/home/About";
 
 interface OptimusStoryResponse {
   story?: {
@@ -20,31 +16,25 @@ interface OptimusStoryResponse {
   } | null;
 }
 
-async function getOptimusStory(): Promise<AboutStoryData> {
+async function getOptimusStory(): Promise<AboutStoryData | null> {
   const data = await fetchAdminJson<OptimusStoryResponse>("/api/optimus-story");
   const story = data?.story;
 
   if (!story) {
-    return DEFAULT_ABOUT_DATA;
+    return null;
   }
 
-  const values =
-    story.values?.map((item) => item.trim()).filter(Boolean) ?? [];
-
   return {
-    eyebrow: story.eyebrow?.trim() || DEFAULT_ABOUT_DATA.eyebrow,
-    title: story.title?.trim() || DEFAULT_ABOUT_DATA.title,
-    description: story.description?.trim() || DEFAULT_ABOUT_DATA.description,
-    image1Src: story.image_1_url?.trim() || DEFAULT_ABOUT_DATA.image1Src,
-    image2Src: story.image_2_url?.trim() || DEFAULT_ABOUT_DATA.image2Src,
-    image3Src: story.image_3_url?.trim() || DEFAULT_ABOUT_DATA.image3Src,
-    foundationYear:
-      story.foundation_year?.trim() || DEFAULT_ABOUT_DATA.foundationYear,
-    foundationTitle:
-      story.foundation_title?.trim() || DEFAULT_ABOUT_DATA.foundationTitle,
-    foundationSubtitle:
-      story.foundation_subtitle?.trim() || DEFAULT_ABOUT_DATA.foundationSubtitle,
-    values: values.length > 0 ? values : DEFAULT_ABOUT_DATA.values,
+    eyebrow: story.eyebrow?.trim() || "",
+    title: story.title?.trim() || "",
+    description: story.description?.trim() || "",
+    image1Src: story.image_1_url?.trim() || "",
+    image2Src: story.image_2_url?.trim() || "",
+    image3Src: story.image_3_url?.trim() || "",
+    foundationYear: story.foundation_year?.trim() || "",
+    foundationTitle: story.foundation_title?.trim() || "",
+    foundationSubtitle: story.foundation_subtitle?.trim() || "",
+    values: (story.values ?? []).map((item) => item.trim()).filter(Boolean),
   };
 }
 
@@ -54,6 +44,10 @@ export async function HomeAbout({
   showReadMore?: boolean;
 }) {
   const story = await getOptimusStory();
+
+  if (!story) {
+    return null;
+  }
 
   return <About {...story} showReadMore={showReadMore} />;
 }

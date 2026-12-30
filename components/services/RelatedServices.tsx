@@ -5,19 +5,16 @@ import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { getServiceIcon } from "@/components/services/ServiceIcons";
-import { servicesData } from "@/data/services";
 import type { ServiceRecord } from "@/lib/services";
 
 export function RelatedServices({
   currentSlug,
-  services = servicesData,
+  services,
 }: {
   currentSlug: string;
-  services?: ServiceRecord[];
+  services: ServiceRecord[];
 }) {
-  const otherServices = (services.length > 0 ? services : servicesData).filter(
-    (s) => s.slug !== currentSlug,
-  );
+  const otherServices = services.filter((s) => s.slug !== currentSlug);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -36,6 +33,10 @@ export function RelatedServices({
       emblaApi.off("select", onSelect);
     };
   }, [emblaApi]);
+
+  if (otherServices.length === 0) {
+    return null;
+  }
 
   return (
     <section className="border-t border-optimus-ink/10 bg-white py-16 sm:py-20">

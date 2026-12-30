@@ -13,20 +13,6 @@ export interface ContactDetailsData {
   officeImageAlt: string;
 }
 
-export const DEFAULT_CONTACT_DETAILS: ContactDetailsData = {
-  eyebrow: "Contact details",
-  heading: "Reach our team directly",
-  description:
-    "Available 24/7 for health insurance claims investigation and verification enquiries across India.",
-  address:
-    "X7GX+487, Jawahar Nagar, Kadavanthra, Kochi, Ernakulam, Kerala 682020",
-  phone: "075599 04333 (Available 24/7)",
-  phoneHref: "tel:07559904333",
-  email: "info@optimusmedicalservices.com",
-  officeImageSrc: "/contact/contact-office.jpg",
-  officeImageAlt: "Optimus Medical Services Kochi office",
-};
-
 interface ContactDetailsResponse {
   contact_details?: {
     eyebrow?: string | null;
@@ -41,35 +27,35 @@ interface ContactDetailsResponse {
   } | null;
 }
 
-export const getContactDetails = cache(async (): Promise<ContactDetailsData> => {
-  const data = await fetchAdminJson<ContactDetailsResponse>(
-    "/api/contact-details",
-  );
-  const details = data?.contact_details;
+export const getContactDetails = cache(
+  async (): Promise<ContactDetailsData | null> => {
+    const data = await fetchAdminJson<ContactDetailsResponse>(
+      "/api/contact-details",
+    );
+    const details = data?.contact_details;
 
-  if (!details) {
-    return DEFAULT_CONTACT_DETAILS;
+    if (!details) {
+      return null;
+    }
+
+    return {
+      eyebrow: details.eyebrow?.trim() || "",
+      heading: details.heading?.trim() || "",
+      description: details.description?.trim() || "",
+      address: details.address?.trim() || "",
+      phone: details.phone?.trim() || "",
+      phoneHref: details.phone_href?.trim() || "",
+      email: details.email?.trim() || "",
+      officeImageSrc: details.office_image_url?.trim() || "",
+      officeImageAlt: details.office_image_alt?.trim() || "",
+    };
+  },
+);
+
+export function formatShortPhone(phone?: string | null): string {
+  if (!phone) {
+    return "";
   }
 
-  return {
-    eyebrow: details.eyebrow?.trim() || DEFAULT_CONTACT_DETAILS.eyebrow,
-    heading: details.heading?.trim() || DEFAULT_CONTACT_DETAILS.heading,
-    description:
-      details.description?.trim() || DEFAULT_CONTACT_DETAILS.description,
-    address: details.address?.trim() || DEFAULT_CONTACT_DETAILS.address,
-    phone: details.phone?.trim() || DEFAULT_CONTACT_DETAILS.phone,
-    phoneHref:
-      details.phone_href?.trim() || DEFAULT_CONTACT_DETAILS.phoneHref,
-    email: details.email?.trim() || DEFAULT_CONTACT_DETAILS.email,
-    officeImageSrc:
-      details.office_image_url?.trim() ||
-      DEFAULT_CONTACT_DETAILS.officeImageSrc,
-    officeImageAlt:
-      details.office_image_alt?.trim() ||
-      DEFAULT_CONTACT_DETAILS.officeImageAlt,
-  };
-});
-
-export function formatShortPhone(phone: string): string {
   return phone.replace(/\s*\(.*?\)\s*$/, "").trim() || phone;
 }

@@ -6,19 +6,9 @@ import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SteppedConnectorLine } from "@/components/ui/SteppedConnectorLine";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import {
-  DEFAULT_CUSTOMER_REVIEWS,
-  type CustomerReviewItem,
-} from "@/lib/reviews";
+import type { CustomerReviewItem } from "@/lib/reviews";
 
-export function Reviews({
-  reviews = DEFAULT_CUSTOMER_REVIEWS.slice(0, 6),
-}: {
-  reviews?: CustomerReviewItem[];
-}) {
-  const displayReviews =
-    reviews.length > 0 ? reviews : DEFAULT_CUSTOMER_REVIEWS.slice(0, 6);
-
+export function Reviews({ reviews }: { reviews: CustomerReviewItem[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -37,6 +27,10 @@ export function Reviews({
       emblaApi.off("select", onSelect);
     };
   }, [emblaApi]);
+
+  if (reviews.length === 0) {
+    return null;
+  }
 
   return (
     <section id="reviews" className="relative overflow-hidden bg-optimus-paper py-24 sm:py-32">
@@ -68,7 +62,7 @@ export function Reviews({
 
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="-ml-3 flex">
-            {displayReviews.map((review, index) => (
+            {reviews.map((review, index) => (
               <div
                 key={review.id ?? `${review.person}-${index}`}
                 className="min-w-0 shrink-0 grow-0 basis-full pl-3 sm:basis-1/2 lg:basis-1/4"
@@ -127,7 +121,7 @@ export function Reviews({
 
         <div className="mt-8 flex items-center justify-between">
           <div className="flex gap-2">
-            {displayReviews.map((review, index) => (
+            {reviews.map((review, index) => (
               <button
                 key={review.id ?? `${review.person}-${index}`}
                 type="button"

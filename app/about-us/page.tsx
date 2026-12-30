@@ -9,11 +9,7 @@ import { HomeContactBanner } from "@/components/home/HomeContactBanner";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getPageMetadata("about-us", {
-    title: "About Us",
-    description:
-      "Established in 2016, Optimus Medical Services specializes in health insurance medical claim investigations across 16+ states in India.",
-  });
+  return getPageMetadata("about-us");
 }
 
 export default function AboutUsPage() {
@@ -24,13 +20,7 @@ export default function AboutUsPage() {
           <section className="min-h-[540px] bg-optimus-navy pb-14 pt-36 sm:min-h-[620px] sm:pb-16 sm:pt-44" />
         }
       >
-        <DynamicPageHero
-          pageKey="about-us"
-          eyebrow="The Optimus story"
-          title="Investigating. Protecting. Delivering Truth."
-          description="Established in 2016 in Kerala, Optimus Medical Services has grown into a trusted partner for health insurance medical claim investigations and verification across India."
-          image="/hero/about-hero.jpg"
-        />
+        <DynamicPageHero pageKey="about-us" />
       </Suspense>
       <Suspense
         fallback={

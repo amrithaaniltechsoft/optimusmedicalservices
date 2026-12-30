@@ -1,96 +1,104 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import {
-  DEFAULT_CONTACT_DETAILS,
-  type ContactDetailsData,
-} from "@/lib/contact";
-
-export type { ContactDetailsData };
-export { DEFAULT_CONTACT_DETAILS };
+import type { ContactDetailsData } from "@/lib/contact";
 
 export function ContactSection({
-  eyebrow = DEFAULT_CONTACT_DETAILS.eyebrow,
-  heading = DEFAULT_CONTACT_DETAILS.heading,
-  description = DEFAULT_CONTACT_DETAILS.description,
-  address = DEFAULT_CONTACT_DETAILS.address,
-  phone = DEFAULT_CONTACT_DETAILS.phone,
-  phoneHref = DEFAULT_CONTACT_DETAILS.phoneHref,
-  email = DEFAULT_CONTACT_DETAILS.email,
-  officeImageSrc = DEFAULT_CONTACT_DETAILS.officeImageSrc,
-  officeImageAlt = DEFAULT_CONTACT_DETAILS.officeImageAlt,
-}: Partial<ContactDetailsData>) {
+  details,
+}: {
+  details: ContactDetailsData | null;
+}) {
   return (
     <>
-      <section className="bg-optimus-paper py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-10 lg:grid-cols-12 lg:items-stretch lg:px-14">
-          <div className="flex flex-col justify-between rounded-3xl bg-optimus-blue p-8 text-white sm:p-10 lg:col-span-6">
-            <div>
-              <p className="section-kicker mb-2 !text-white/80">
-                {eyebrow}
-              </p>
-              <h2 className="font-display text-2xl font-semibold text-white sm:text-3xl">
-                {heading}
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-white/80">
-                {description}
-              </p>
+      {details ? (
+        <section className="bg-optimus-paper py-20 sm:py-28">
+          <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-10 lg:grid-cols-12 lg:items-stretch lg:px-14">
+            <div
+              className={`flex flex-col justify-between rounded-3xl bg-optimus-blue p-8 text-white sm:p-10 ${
+                details.officeImageSrc ? "lg:col-span-6" : "lg:col-span-12"
+              }`}
+            >
+              <div>
+                {details.eyebrow && (
+                  <p className="section-kicker mb-2 !text-white/80">
+                    {details.eyebrow}
+                  </p>
+                )}
+                {details.heading && (
+                  <h2 className="font-display text-2xl font-semibold text-white sm:text-3xl">
+                    {details.heading}
+                  </h2>
+                )}
+                {details.description && (
+                  <p className="mt-3 text-sm leading-6 text-white/80">
+                    {details.description}
+                  </p>
+                )}
 
-              <div className="mt-8 space-y-6">
-                <div className="flex items-start gap-4">
-                  <MapPin className="mt-1 shrink-0 text-white" size={20} />
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-white">
-                      Office Address
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-white/80">
-                      {address}
-                    </p>
-                  </div>
-                </div>
+                <div className="mt-8 space-y-6">
+                  {details.address && (
+                    <div className="flex items-start gap-4">
+                      <MapPin className="mt-1 shrink-0 text-white" size={20} />
+                      <div>
+                        <h3 className="font-display text-base font-semibold text-white">
+                          Office Address
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-white/80">
+                          {details.address}
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
-                <div className="flex items-start gap-4">
-                  <Phone className="mt-1 shrink-0 text-white" size={20} />
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-white">
-                      Phone
-                    </h3>
-                    <a
-                      href={phoneHref}
-                      className="mt-1 block text-sm !text-white/80 transition hover:!text-white"
-                    >
-                      {phone}
-                    </a>
-                  </div>
-                </div>
+                  {details.phone && (
+                    <div className="flex items-start gap-4">
+                      <Phone className="mt-1 shrink-0 text-white" size={20} />
+                      <div>
+                        <h3 className="font-display text-base font-semibold text-white">
+                          Phone
+                        </h3>
+                        <a
+                          href={details.phoneHref || "#"}
+                          className="mt-1 block text-sm !text-white/80 transition hover:!text-white"
+                        >
+                          {details.phone}
+                        </a>
+                      </div>
+                    </div>
+                  )}
 
-                <div className="flex items-start gap-4">
-                  <Mail className="mt-1 shrink-0 text-white" size={20} />
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-white">
-                      Enquiries
-                    </h3>
-                    <p className="mt-1 text-sm text-white/80">
-                      {email}
-                    </p>
-                  </div>
+                  {details.email && (
+                    <div className="flex items-start gap-4">
+                      <Mail className="mt-1 shrink-0 text-white" size={20} />
+                      <div>
+                        <h3 className="font-display text-base font-semibold text-white">
+                          Enquiries
+                        </h3>
+                        <p className="mt-1 text-sm text-white/80">
+                          {details.email}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="relative min-h-[320px] overflow-hidden rounded-3xl lg:col-span-6">
-            <Image
-              src={officeImageSrc}
-              alt={officeImageAlt}
-              fill
-              unoptimized={officeImageSrc.startsWith("http")}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+            {details.officeImageSrc ? (
+              <div className="relative min-h-[320px] overflow-hidden rounded-3xl lg:col-span-6">
+                <Image
+                  src={details.officeImageSrc}
+                  alt={details.officeImageAlt || details.heading}
+                  fill
+                  unoptimized={details.officeImageSrc.startsWith("http")}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-10 lg:grid-cols-12 lg:items-stretch lg:px-14">

@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/global/Header";
@@ -25,58 +24,9 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://optimusmedicalservices.com"),
   title: {
-    default: "Optimus Medical Services | Claims Verification & Investigation",
+    default: "Optimus Medical Services",
     template: "%s | Optimus Medical Services",
-  },
-  description:
-    "Established in 2016, Optimus Medical Services specializes in health insurance medical claim investigations, claims verification and investigation services. Serving the health insurance sector with integrity, accuracy, compliance and protection.",
-  keywords: [
-    "Optimus Medical Services",
-    "Health Insurance Claims Investigation",
-    "Medical Claims Verification",
-    "Cashless Claims Verification",
-    "Reimbursement Claims",
-    "Retail Policy Verification",
-    "Group Policy Verification",
-    "Personal Accident Claims",
-    "Critical Illness Claims",
-    "SME Verification",
-    "Insurance Investigation Services",
-    "Medical Bill Verification",
-    "Kerala",
-    "India",
-  ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Optimus Medical Services | Your Trusted Partner in Claims Verification",
-    description:
-      "Investigating. Protecting. Delivering Truth. Professional health insurance medical claim investigation and verification services.",
-    url: "https://optimusmedicalservices.com",
-    siteName: "Optimus Medical Services",
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Optimus Medical Services",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Optimus Medical Services",
-    description:
-      "Your Trusted Partner in Claims Verification.",
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 

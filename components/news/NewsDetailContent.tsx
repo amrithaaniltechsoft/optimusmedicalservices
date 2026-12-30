@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { ServiceStickyCard } from "@/components/services/ServiceStickyCard";
-import { newsData } from "@/data/news";
 import type { NewsArticleItem } from "@/lib/news";
 
 export function NewsDetailContent({
@@ -10,28 +9,25 @@ export function NewsDetailContent({
   relatedArticles,
 }: {
   article: NewsArticleItem;
-  relatedArticles?: NewsArticleItem[];
+  relatedArticles: NewsArticleItem[];
 }) {
-  const related =
-    relatedArticles && relatedArticles.length > 0
-      ? relatedArticles
-      : newsData.filter((item) => item.slug !== article.slug).slice(0, 4);
-
   return (
     <>
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
           <div className="space-y-10 lg:col-span-8">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
-              <Image
-                src={article.image}
-                alt={article.title}
-                fill
-                unoptimized={article.image.startsWith("http")}
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                className="object-cover"
-              />
-            </div>
+            {article.image ? (
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
+                <Image
+                  src={article.image}
+                  alt={article.title}
+                  fill
+                  unoptimized={article.image.startsWith("http")}
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
 
             <div className="space-y-5">
               {article.paragraphs.map((paragraph, idx) => (
@@ -72,53 +68,57 @@ export function NewsDetailContent({
         </div>
       </section>
 
-      <section className="border-t border-optimus-ink/10 bg-optimus-paper py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="section-kicker mb-2 text-optimus-muted">
-                Keep reading
-              </p>
-              <h2 className="font-display text-2xl font-semibold text-optimus-blue sm:text-3xl">
-                More news &amp; updates
-              </h2>
-            </div>
-            <Link
-              href="/news-and-updates"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-optimus-ink transition hover:gap-3"
-            >
-              View all articles
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((other) => (
-              <a
-                key={other.slug}
-                href={`/news-and-updates/${other.slug}`}
-                className="group block overflow-hidden rounded-3xl border border-optimus-ink/10 bg-white"
+      {relatedArticles.length > 0 && (
+        <section className="border-t border-optimus-ink/10 bg-optimus-paper py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="section-kicker mb-2 text-optimus-muted">
+                  Keep reading
+                </p>
+                <h2 className="font-display text-2xl font-semibold text-optimus-blue sm:text-3xl">
+                  More news &amp; updates
+                </h2>
+              </div>
+              <Link
+                href="/news-and-updates"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-optimus-ink transition hover:gap-3"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${other.image}')` }}
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-optimus-muted">
-                    <span>{other.category}</span>
-                    <span>{other.date}</span>
+                View all articles
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {relatedArticles.map((other) => (
+                <a
+                  key={other.slug}
+                  href={`/news-and-updates/${other.slug}`}
+                  className="group block overflow-hidden rounded-3xl border border-optimus-ink/10 bg-white"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-optimus-blue-light">
+                    {other.image ? (
+                      <div
+                        className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105"
+                        style={{ backgroundImage: `url('${other.image}')` }}
+                      />
+                    ) : null}
                   </div>
-                  <h3 className="font-display mt-2.5 text-base font-semibold leading-snug text-optimus-ink transition group-hover:text-optimus-blue">
-                    {other.title}
-                  </h3>
-                </div>
-              </a>
-            ))}
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-optimus-muted">
+                      <span>{other.category}</span>
+                      <span>{other.date}</span>
+                    </div>
+                    <h3 className="font-display mt-2.5 text-base font-semibold leading-snug text-optimus-ink transition group-hover:text-optimus-blue">
+                      {other.title}
+                    </h3>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }
