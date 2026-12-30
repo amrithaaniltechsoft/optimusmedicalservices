@@ -2,13 +2,44 @@ import Image from "next/image";
 import { MapPin, Stethoscope } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 
-export function TrustStrip() {
+export interface TrustStripData {
+  heading: string;
+  imageSrc: string;
+  imageAlt: string;
+  card1Title: string;
+  card1Description: string;
+  card2Title: string;
+  card2Description: string;
+}
+
+export const DEFAULT_TRUST_STRIP_DATA: TrustStripData = {
+  heading: "Behind every valid claim is a trusted investigation.",
+  imageSrc: "/banner/b1.png",
+  imageAlt: "Medical investigation team across South India",
+  card1Title: "Our greatest asset",
+  card1Description:
+    "Our workforce consists of 30 to 35 proficient doctors and 150 to 200 field investigators.",
+  card2Title: "Strengthening trust across South India",
+  card2Description:
+    "Our services now extend across Tamil Nadu, Karnataka, Andhra Pradesh, and Telangana.",
+};
+
+export function TrustStrip({
+  heading = DEFAULT_TRUST_STRIP_DATA.heading,
+  imageSrc = DEFAULT_TRUST_STRIP_DATA.imageSrc,
+  imageAlt = DEFAULT_TRUST_STRIP_DATA.imageAlt,
+  card1Title = DEFAULT_TRUST_STRIP_DATA.card1Title,
+  card1Description = DEFAULT_TRUST_STRIP_DATA.card1Description,
+  card2Title = DEFAULT_TRUST_STRIP_DATA.card2Title,
+  card2Description = DEFAULT_TRUST_STRIP_DATA.card2Description,
+}: Partial<TrustStripData>) {
   return (
     <section className="relative min-h-[560px] overflow-hidden bg-optimus-navy py-16 text-white sm:py-20">
       <Image
-        src="/banner/b1.png"
-        alt="Medical investigation team across South India"
+        src={imageSrc}
+        alt={imageAlt}
         fill
+        unoptimized={imageSrc.startsWith("http")}
         sizes="100vw"
         className="object-cover"
       />
@@ -17,7 +48,7 @@ export function TrustStrip() {
       <div className="relative mx-auto flex min-h-[440px] max-w-7xl flex-col justify-between gap-16 px-6 sm:px-10 lg:px-14">
         <ScrollParallax offset={14} className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-balance text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Behind every valid claim is a trusted investigation.
+            {heading}
           </h2>
         </ScrollParallax>
 
@@ -28,12 +59,11 @@ export function TrustStrip() {
               <div className="mb-4 flex items-center gap-3">
                 <Stethoscope size={23} className="text-white" />
                 <h3 className="text-lg font-semibold text-white">
-                  Our greatest asset
+                  {card1Title}
                 </h3>
               </div>
               <p className="text-sm leading-6 text-white/80">
-                Our workforce consists of 30 to 35 proficient doctors and 150 to
-                200 field investigators.
+                {card1Description}
               </p>
             </div>
           </div>
@@ -44,12 +74,11 @@ export function TrustStrip() {
               <div className="mb-4 flex items-center gap-3">
                 <MapPin size={23} className="text-white" />
                 <h3 className="text-lg font-semibold text-white">
-                  Strengthening trust across South India
+                  {card2Title}
                 </h3>
               </div>
               <p className="text-sm leading-6 text-white/80">
-                Our services now extend across Tamil Nadu, Karnataka, Andhra
-                Pradesh, and Telangana.
+                {card2Description}
               </p>
             </div>
           </div>

@@ -1,12 +1,21 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { ServiceStickyCard } from "@/components/services/ServiceStickyCard";
-import { newsData, type NewsArticle } from "@/data/news";
+import { newsData } from "@/data/news";
+import type { NewsArticleItem } from "@/lib/news";
 
-export function NewsDetailContent({ article }: { article: NewsArticle }) {
-  const relatedArticles = newsData
-    .filter((item) => item.slug !== article.slug)
-    .slice(0, 4);
+export function NewsDetailContent({
+  article,
+  relatedArticles,
+}: {
+  article: NewsArticleItem;
+  relatedArticles?: NewsArticleItem[];
+}) {
+  const related =
+    relatedArticles && relatedArticles.length > 0
+      ? relatedArticles
+      : newsData.filter((item) => item.slug !== article.slug).slice(0, 4);
 
   return (
     <>
@@ -18,6 +27,7 @@ export function NewsDetailContent({ article }: { article: NewsArticle }) {
                 src={article.image}
                 alt={article.title}
                 fill
+                unoptimized={article.image.startsWith("http")}
                 sizes="(max-width: 1024px) 100vw, 66vw"
                 className="object-cover"
               />
@@ -34,26 +44,28 @@ export function NewsDetailContent({ article }: { article: NewsArticle }) {
               ))}
             </div>
 
-            <div className="border-t border-optimus-ink/10 pt-10">
-              <p className="section-kicker mb-2 text-optimus-muted">
-                Key takeaways
-              </p>
-              <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
-                What this means for claims verification
-              </h2>
-              <ul className="mt-6 space-y-3.5">
-                {article.keyTakeaways.map((item) => (
-                  <li key={item} className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-optimus-green-light text-optimus-ink">
-                      <Check size={14} strokeWidth={2.5} />
-                    </span>
-                    <span className="text-sm leading-6 text-optimus-ink sm:text-base">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {article.keyTakeaways.length > 0 && (
+              <div className="border-t border-optimus-ink/10 pt-10">
+                <p className="section-kicker mb-2 text-optimus-muted">
+                  Key takeaways
+                </p>
+                <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                  What this means for claims verification
+                </h2>
+                <ul className="mt-6 space-y-3.5">
+                  {article.keyTakeaways.map((item) => (
+                    <li key={item} className="flex items-start gap-3.5">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-optimus-green-light text-optimus-ink">
+                        <Check size={14} strokeWidth={2.5} />
+                      </span>
+                      <span className="text-sm leading-6 text-optimus-ink sm:text-base">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           <ServiceStickyCard title="Claims Verification" />
@@ -71,17 +83,17 @@ export function NewsDetailContent({ article }: { article: NewsArticle }) {
                 More news &amp; updates
               </h2>
             </div>
-            <a
+            <Link
               href="/news-and-updates"
               className="inline-flex items-center gap-2 text-sm font-semibold text-optimus-ink transition hover:gap-3"
             >
               View all articles
               <ArrowRight size={16} />
-            </a>
+            </Link>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {relatedArticles.map((other) => (
+            {related.map((other) => (
               <a
                 key={other.slug}
                 href={`/news-and-updates/${other.slug}`}

@@ -1,27 +1,40 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Header } from "@/components/global/Header";
-import { PageHero } from "@/components/global/PageHero";
-import { Footer } from "@/components/global/Footer";
-import { ContactSection } from "@/components/contact/ContactSection";
+import { DynamicPageHero } from "@/components/global/DynamicPageHero";
+import { ContactDetailsSection } from "@/components/contact/ContactDetailsSection";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Connect with Optimus Medical Services in Kochi, Kerala for health insurance claims investigation and verification.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageMetadata("contact", {
+    title: "Contact Us",
+    description:
+      "Connect with Optimus Medical Services in Kochi, Kerala for health insurance claims investigation and verification.",
+  });
+}
 
 export default function ContactPage() {
   return (
-    <main className="overflow-hidden">
-      <Header />
-      <PageHero
-        eyebrow="Get in touch"
-        title="Let's start a conversation."
-        description="Connect with our team to discuss your medical claims investigation and verification requirements."
-        image="/hero/contact-hero.jpg"
-      />
-      <ContactSection />
-      <Footer />
+    <main className="min-h-screen overflow-hidden">
+      <Suspense
+        fallback={
+          <section className="min-h-[540px] bg-optimus-navy pb-14 pt-36 sm:min-h-[620px] sm:pb-16 sm:pt-44" />
+        }
+      >
+        <DynamicPageHero
+          pageKey="contact"
+          eyebrow="Get in touch"
+          title="Let's start a conversation."
+          description="Connect with our team to discuss your medical claims investigation and verification requirements."
+          image="/hero/contact-hero.jpg"
+        />
+      </Suspense>
+      <Suspense
+        fallback={
+          <section className="min-h-[520px] bg-optimus-paper py-20 sm:py-28" />
+        }
+      >
+        <ContactDetailsSection />
+      </Suspense>
     </main>
   );
 }

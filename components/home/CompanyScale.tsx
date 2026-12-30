@@ -5,12 +5,33 @@ import { animate, useInView } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 
-const stats = [
-  { target: 2016, suffix: "", label: "Founding year" },
-  { target: 29, suffix: "", label: "Insurance partnerships" },
-  { target: 16, suffix: "", label: "States covered · Decade of experience" },
-  { target: 35, suffix: "", label: "Professional doctors" },
-];
+export interface CompanyScaleStat {
+  target: number;
+  suffix: string;
+  label: string;
+}
+
+export interface CompanyScaleData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  stats: CompanyScaleStat[];
+}
+
+export const DEFAULT_COMPANY_SCALE_DATA: CompanyScaleData = {
+  eyebrow: "Growing with purpose",
+  title: "Scaling up with purpose and vision.",
+  description:
+    "In our early years, our operations were confined to Kerala. However, within just two years, our proficiency and innovative methodologies attracted the attention of insurance companies, prompting invitations to extend our services to Tamil Nadu, Karnataka, Andhra Pradesh, and Telangana.",
+  buttonLabel: "Learn more about us",
+  stats: [
+    { target: 2016, suffix: "", label: "Founding year" },
+    { target: 29, suffix: "", label: "Insurance partnerships" },
+    { target: 16, suffix: "", label: "States covered · Decade of experience" },
+    { target: 35, suffix: "", label: "Professional doctors" },
+  ],
+};
 
 function AnimatedStatNumber({ target, suffix }: { target: number; suffix: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -36,7 +57,8 @@ function AnimatedStatNumber({ target, suffix }: { target: number; suffix: string
 }
 
 function StatAbstractIcon({ index }: { index: number }) {
-  if (index === 0) {
+  const variant = index % 4;
+  if (variant === 0) {
     return (
       <svg width="110" height="110" viewBox="0 0 110 110" fill="none" className="pointer-events-none absolute -bottom-3 -right-3 text-white/[0.07]">
         <circle cx="85" cy="85" r="55" stroke="currentColor" strokeWidth="1.5" />
@@ -45,7 +67,7 @@ function StatAbstractIcon({ index }: { index: number }) {
       </svg>
     );
   }
-  if (index === 1) {
+  if (variant === 1) {
     return (
       <svg width="110" height="110" viewBox="0 0 110 110" fill="none" className="pointer-events-none absolute -bottom-3 -right-3 text-white/[0.07]">
         <rect x="35" y="35" width="60" height="60" rx="14" stroke="currentColor" strokeWidth="1.5" />
@@ -53,7 +75,7 @@ function StatAbstractIcon({ index }: { index: number }) {
       </svg>
     );
   }
-  if (index === 2) {
+  if (variant === 2) {
     return (
       <svg width="110" height="110" viewBox="0 0 110 110" fill="none" className="pointer-events-none absolute -bottom-3 -right-3 text-white/[0.07]">
         <path d="M25 95L95 25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -70,7 +92,16 @@ function StatAbstractIcon({ index }: { index: number }) {
   );
 }
 
-export function CompanyScale() {
+export function CompanyScale({
+  eyebrow = DEFAULT_COMPANY_SCALE_DATA.eyebrow,
+  title = DEFAULT_COMPANY_SCALE_DATA.title,
+  description = DEFAULT_COMPANY_SCALE_DATA.description,
+  buttonLabel = DEFAULT_COMPANY_SCALE_DATA.buttonLabel,
+  stats = DEFAULT_COMPANY_SCALE_DATA.stats,
+}: Partial<CompanyScaleData>) {
+  const displayStats =
+    stats.length > 0 ? stats : DEFAULT_COMPANY_SCALE_DATA.stats;
+
   return (
     <section className="relative overflow-hidden bg-optimus-navy py-24 text-white sm:py-32">
       <div className="absolute -right-40 -top-40 size-[500px] rounded-full border border-white/10" />
@@ -82,34 +113,30 @@ export function CompanyScale() {
         <ScrollParallax offset={14} className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="section-kicker mb-5 !text-white">
-              Growing with purpose
+              {eyebrow}
             </p>
             <h2 className="font-display text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Scaling up with purpose and vision.
+              {title}
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-7 lg:max-w-md lg:items-end lg:text-right">
             <p className="text-sm leading-6 text-white/75">
-              In our early years, our operations were confined to Kerala.
-              However, within just two years, our proficiency and innovative
-              methodologies attracted the attention of insurance companies,
-              prompting invitations to extend our services to Tamil Nadu,
-              Karnataka, Andhra Pradesh, and Telangana.
+              {description}
             </p>
 
             <Button href="/about-us" variant="primary" size="md">
-              Learn more about us
+              {buttonLabel}
             </Button>
           </div>
         </ScrollParallax>
 
         <ScrollParallax offset={22} className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-          {stats.map((stat, index) => (
+          {displayStats.map((stat, index) => (
             <div
-              key={stat.label}
+              key={`${stat.label}-${index}`}
               className={`relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-white/20 p-7 ${
-                index === 0 || index === 3 ? "lg:col-span-7" : "lg:col-span-5"
+                index % 4 === 0 || index % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"
               }`}
             >
               <StatAbstractIcon index={index} />

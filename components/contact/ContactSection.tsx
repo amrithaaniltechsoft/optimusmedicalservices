@@ -1,8 +1,25 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import {
+  DEFAULT_CONTACT_DETAILS,
+  type ContactDetailsData,
+} from "@/lib/contact";
 
-export function ContactSection() {
+export type { ContactDetailsData };
+export { DEFAULT_CONTACT_DETAILS };
+
+export function ContactSection({
+  eyebrow = DEFAULT_CONTACT_DETAILS.eyebrow,
+  heading = DEFAULT_CONTACT_DETAILS.heading,
+  description = DEFAULT_CONTACT_DETAILS.description,
+  address = DEFAULT_CONTACT_DETAILS.address,
+  phone = DEFAULT_CONTACT_DETAILS.phone,
+  phoneHref = DEFAULT_CONTACT_DETAILS.phoneHref,
+  email = DEFAULT_CONTACT_DETAILS.email,
+  officeImageSrc = DEFAULT_CONTACT_DETAILS.officeImageSrc,
+  officeImageAlt = DEFAULT_CONTACT_DETAILS.officeImageAlt,
+}: Partial<ContactDetailsData>) {
   return (
     <>
       <section className="bg-optimus-paper py-20 sm:py-28">
@@ -10,14 +27,13 @@ export function ContactSection() {
           <div className="flex flex-col justify-between rounded-3xl bg-optimus-blue p-8 text-white sm:p-10 lg:col-span-6">
             <div>
               <p className="section-kicker mb-2 !text-white/80">
-                Contact details
+                {eyebrow}
               </p>
               <h2 className="font-display text-2xl font-semibold text-white sm:text-3xl">
-                Reach our team directly
+                {heading}
               </h2>
               <p className="mt-3 text-sm leading-6 text-white/80">
-                Available 24/7 for health insurance claims investigation and
-                verification enquiries across India.
+                {description}
               </p>
 
               <div className="mt-8 space-y-6">
@@ -28,8 +44,7 @@ export function ContactSection() {
                       Office Address
                     </h3>
                     <p className="mt-1 text-sm leading-6 text-white/80">
-                      X7GX+487, Jawahar Nagar, Kadavanthra, Kochi, Ernakulam,
-                      Kerala 682020
+                      {address}
                     </p>
                   </div>
                 </div>
@@ -41,10 +56,10 @@ export function ContactSection() {
                       Phone
                     </h3>
                     <a
-                      href="tel:07559904333"
+                      href={phoneHref}
                       className="mt-1 block text-sm !text-white/80 transition hover:!text-white"
                     >
-                      075599 04333 (Available 24/7)
+                      {phone}
                     </a>
                   </div>
                 </div>
@@ -56,7 +71,7 @@ export function ContactSection() {
                       Enquiries
                     </h3>
                     <p className="mt-1 text-sm text-white/80">
-                      info@optimusmedicalservices.com
+                      {email}
                     </p>
                   </div>
                 </div>
@@ -66,9 +81,10 @@ export function ContactSection() {
 
           <div className="relative min-h-[320px] overflow-hidden rounded-3xl lg:col-span-6">
             <Image
-              src="/contact/contact-office.jpg"
-              alt="Optimus Medical Services Kochi office"
+              src={officeImageSrc}
+              alt={officeImageAlt}
               fill
+              unoptimized={officeImageSrc.startsWith("http")}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />

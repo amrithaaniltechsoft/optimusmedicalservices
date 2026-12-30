@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/global/Header";
-import { Footer } from "@/components/global/Footer";
 import { NewsDetailHero } from "@/components/news/NewsDetailHero";
 import { NewsDetailContent } from "@/components/news/NewsDetailContent";
-import { getNewsBySlug, newsData } from "@/data/news";
+import { newsData } from "@/data/news";
+import { getNewsArticleBySlug } from "@/lib/news";
 
 export function generateStaticParams() {
   return newsData.map((article) => ({ slug: article.slug }));
@@ -17,13 +16,20 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const { article } = await getNewsArticleBySlug(slug);
   if (!article) {
     return { title: "Article Not Found" };
   }
+
+  const keywords = article.metaKeywords
+    ?.split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: article.metaTitle || article.title,
+    description: article.metaDescription || article.excerpt,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
   };
 }
 
@@ -33,7 +39,7 @@ async function NewsDetailView({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const { article, related } = await getNewsArticleBySlug(slug);
 
   if (!article) {
     notFound();
@@ -47,7 +53,7 @@ async function NewsDetailView({
         title={article.title}
         description={article.excerpt}
       />
-      <NewsDetailContent article={article} />
+      <NewsDetailContent article={article} relatedArticles={related} />
     </>
   );
 }
@@ -58,12 +64,17 @@ export default function NewsDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <main className="overflow-hidden">
-      <Header />
-      <Suspense fallback={null}>
+    <main className="min-h-screen overflow-hidden">
+      <Suspense
+        fallback={
+          <>
+            <section className="min-h-[340px] bg-optimus-navy pb-14 pt-32 sm:min-h-[380px] sm:pb-16 sm:pt-40" />
+            <section className="min-h-[700px] bg-white py-20 sm:py-28" />
+          </>
+        }
+      >
         <NewsDetailView params={params} />
       </Suspense>
-      <Footer />
     </main>
   );
 }

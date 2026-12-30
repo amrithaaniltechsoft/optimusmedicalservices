@@ -1,13 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import { newsData } from "@/data/news";
+import type { NewsArticleItem } from "@/lib/news";
 
-export function NewsGrid() {
+export function NewsGrid({
+  articles = newsData,
+}: {
+  articles?: NewsArticleItem[];
+}) {
+  const displayArticles = articles.length > 0 ? articles : newsData;
+
   return (
     <section className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         <ScrollParallax offset={18} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {newsData.map((article) => (
+          {displayArticles.map((article) => (
             <a
               key={article.slug}
               href={`/news-and-updates/${article.slug}`}

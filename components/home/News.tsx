@@ -1,50 +1,20 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { newsData } from "@/data/news";
+import type { NewsArticleItem } from "@/lib/news";
 
-const articles = [
-  {
-    title:
-      "Unmasking Insurance Fraud: How Investigation Agencies Safeguard Healthcare Systems",
-    date: "27 Aug 2021",
-    category: "Insurance Investigation",
-    image:
-      "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1100&q=85",
-    href: "https://optimusmedicalservices.com/exploring-atlantas-modern-homes/",
-  },
-  {
-    title:
-      "Red Flags in Medical Claims: Key Warning Signs Investigators Look For",
-    date: "27 Aug 2021",
-    category: "Medical Claims",
-    image:
-      "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1100&q=85",
-    href: "https://optimusmedicalservices.com/green-interior-design-inspiration/",
-  },
-  {
-    title:
-      "The Role of Technology in Medical Insurance Investigations",
-    date: "27 Aug 2021",
-    category: "Healthcare Technology",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
-    href: "https://optimusmedicalservices.com/collar-brings-back-coffee-brewing-ritual/",
-  },
-  {
-    title:
-      "Clinical Documentation Audits: Ensuring Fair & Accurate Claim Settlements",
-    date: "14 Sep 2021",
-    category: "Claim Audits",
-    image:
-      "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1100&q=85",
-    href: "/news-and-updates",
-  },
-];
+export function News({
+  articles = newsData.slice(0, 4),
+}: {
+  articles?: NewsArticleItem[];
+}) {
+  const displayArticles =
+    articles.length > 0 ? articles.slice(0, 4) : newsData.slice(0, 4);
 
-export function News() {
   return (
     <section id="news" className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
@@ -62,10 +32,10 @@ export function News() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {articles.map((article, index) => (
+          {displayArticles.map((article, index) => (
             <motion.a
-              key={article.title}
-              href={article.href}
+              key={article.slug}
+              href={`/news-and-updates/${article.slug}`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
