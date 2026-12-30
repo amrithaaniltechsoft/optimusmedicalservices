@@ -8,6 +8,7 @@ export interface NewsArticleItem {
   image: string;
   excerpt: string;
   paragraphs: string[];
+  keyTakeawaysHeading: string;
   keyTakeaways: string[];
   metaTitle?: string | null;
   metaDescription?: string | null;
@@ -23,6 +24,7 @@ interface ApiNewsArticle {
   image_url?: string | null;
   excerpt?: string | null;
   paragraphs?: string[] | null;
+  key_takeaways_heading?: string | null;
   key_takeaways?: string[] | null;
   meta_title?: string | null;
   meta_description?: string | null;
@@ -53,6 +55,9 @@ function mapApiArticle(item: ApiNewsArticle): NewsArticleItem | null {
     image: item.image_url?.trim() || "",
     excerpt: item.excerpt?.trim() || "",
     paragraphs: (item.paragraphs ?? []).map((p) => p.trim()).filter(Boolean),
+    keyTakeawaysHeading:
+      item.key_takeaways_heading?.trim() ||
+      "What this means for claims verification",
     keyTakeaways: (item.key_takeaways ?? [])
       .map((k) => k.trim())
       .filter(Boolean),

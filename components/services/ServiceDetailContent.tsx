@@ -19,9 +19,11 @@ export function ServiceDetailContent({
             {service.overview && (
               <div>
                 <p className="section-kicker mb-2 text-optimus-muted">Overview</p>
-                <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
-                  How we verify {service.title}
-                </h2>
+                {service.overviewHeading ? (
+                  <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                    {service.overviewHeading}
+                  </h2>
+                ) : null}
                 <p className="mt-4 text-sm leading-7 text-optimus-muted sm:text-base">
                   {service.overview}
                 </p>
@@ -45,9 +47,11 @@ export function ServiceDetailContent({
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Verification scope
                 </p>
-                <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
-                  What we audit &amp; validate
-                </h2>
+                {service.highlightsHeading ? (
+                  <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                    {service.highlightsHeading}
+                  </h2>
+                ) : null}
                 <ul className="mt-6 space-y-3.5">
                   {service.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-3.5">
@@ -68,9 +72,11 @@ export function ServiceDetailContent({
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Our workflow
                 </p>
-                <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
-                  Step-by-step investigation process
-                </h2>
+                {service.processHeading ? (
+                  <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                    {service.processHeading}
+                  </h2>
+                ) : null}
                 <div className="mt-6 grid gap-8 sm:grid-cols-2">
                   {service.process.map((item, idx) => (
                     <div key={`${item.step}-${idx}`}>

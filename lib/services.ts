@@ -6,9 +6,12 @@ export interface ServiceRecord {
   number: string;
   title: string;
   shortDescription: string;
+  overviewHeading: string;
   overview: string;
   image: string;
+  highlightsHeading: string;
   highlights: string[];
+  processHeading: string;
   process: { step: string; detail: string }[];
   metaTitle?: string | null;
   metaDescription?: string | null;
@@ -21,9 +24,12 @@ interface ApiService {
   slug?: string | null;
   title?: string | null;
   short_description?: string | null;
+  overview_heading?: string | null;
   overview?: string | null;
   image_url?: string | null;
+  highlights_heading?: string | null;
   highlights?: string[] | null;
+  process_heading?: string | null;
   process?: Array<{ step?: string | null; detail?: string | null }> | null;
   meta_title?: string | null;
   meta_description?: string | null;
@@ -54,9 +60,15 @@ function mapApiService(item: ApiService, index: number): ServiceRecord | null {
     number,
     title,
     shortDescription: item.short_description?.trim() || "",
+    overviewHeading:
+      item.overview_heading?.trim() || `How we verify ${title}`,
     overview: item.overview?.trim() || "",
     image: item.image_url?.trim() || "",
+    highlightsHeading:
+      item.highlights_heading?.trim() || "What we audit & validate",
     highlights: (item.highlights ?? []).map((h) => h.trim()).filter(Boolean),
+    processHeading:
+      item.process_heading?.trim() || "Step-by-step investigation process",
     process: (item.process ?? [])
       .filter((p) => p?.step?.trim())
       .map((p) => ({

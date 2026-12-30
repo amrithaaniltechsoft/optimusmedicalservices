@@ -44,9 +44,11 @@ export function NewsDetailContent({
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Key takeaways
                 </p>
-                <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
-                  What this means for claims verification
-                </h2>
+                {article.keyTakeawaysHeading ? (
+                  <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                    {article.keyTakeawaysHeading}
+                  </h2>
+                ) : null}
                 <ul className="mt-6 space-y-3.5">
                   {article.keyTakeaways.map((item) => (
                     <li key={item} className="flex items-start gap-3.5">
