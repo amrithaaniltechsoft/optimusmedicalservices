@@ -40,7 +40,7 @@ export function Hero({
       <div className="relative mx-auto flex min-h-[100svh] max-w-7xl items-end px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28 lg:px-10 xl:px-14">
         <ScrollParallax offset={18} className="w-full">
           <motion.div
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={{
               visible: {
