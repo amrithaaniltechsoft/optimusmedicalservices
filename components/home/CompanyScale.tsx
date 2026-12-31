@@ -92,15 +92,15 @@ export function CompanyScale({
       <div className="pointer-events-none absolute -left-24 -top-44 h-88 w-[520px] rounded-full bg-optimus-green/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-44 -right-24 h-88 w-[520px] rounded-full bg-optimus-green/25 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
-        <ScrollParallax offset={14} className="flex flex-col justify-between gap-8 sm:gap-10 lg:flex-row lg:items-end">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
+        <ScrollParallax offset={14} className="flex flex-col justify-between gap-8 sm:gap-10 lg:flex-row lg:items-end lg:gap-8 xl:gap-10">
           <div className="max-w-2xl">
             {eyebrow && (
               <p className="section-kicker mb-4 !text-white sm:mb-5">
                 {eyebrow}
               </p>
             )}
-            <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl">
               {title}
             </h2>
           </div>

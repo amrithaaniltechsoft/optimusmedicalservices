@@ -34,7 +34,7 @@ export function TrustStrip({
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/75 to-black/45 sm:via-black/65 sm:to-black/35" />
 
-      <div className="relative mx-auto flex min-h-[380px] max-w-7xl flex-col justify-between gap-10 px-5 sm:min-h-[440px] sm:gap-16 sm:px-10 lg:px-14">
+      <div className="relative mx-auto flex min-h-[380px] max-w-7xl flex-col justify-between gap-10 px-5 sm:min-h-[440px] sm:gap-16 sm:px-8 lg:px-10 xl:px-14">
         <ScrollParallax offset={14} className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-balance text-2xl font-semibold leading-tight text-white sm:text-3xl lg:text-4xl">
             {heading}

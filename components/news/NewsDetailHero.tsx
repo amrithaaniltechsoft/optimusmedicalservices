@@ -27,7 +27,7 @@ export function NewsDetailHero({
         <rect width="100%" height="100%" fill="url(#news-hero-grid)" />
       </svg>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-10 lg:px-14">
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex flex-wrap items-center justify-center text-xs font-medium tracking-wide text-white/90">
             {category} · {date}

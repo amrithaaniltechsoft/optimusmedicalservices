@@ -16,8 +16,8 @@ export function Services({ services }: { services: ServiceRecord[] }) {
 
   return (
     <section id="services" className="bg-white py-16 sm:py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
-        <ScrollParallax offset={14} className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:gap-8 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
+        <ScrollParallax offset={14} className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:gap-8 lg:flex-row lg:items-end lg:gap-6 xl:gap-8">
           <SectionHeading
             eyebrow="Our expertise"
             title="Precision in every claim. Confidence in every decision."

@@ -79,9 +79,9 @@ export function ContactSection({
     <>
       {details ? (
         <section className="bg-optimus-paper py-14 sm:py-20 lg:py-28">
-          <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:gap-8 sm:px-10 lg:grid-cols-12 lg:items-stretch lg:px-14">
+          <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:gap-8 sm:px-8 lg:grid-cols-12 lg:items-stretch lg:px-10 xl:px-14">
             <div
-              className={`min-w-0 flex flex-col justify-between rounded-3xl bg-optimus-blue p-6 text-white sm:p-10 ${
+              className={`min-w-0 flex flex-col justify-between rounded-3xl bg-optimus-blue p-6 text-white sm:p-10 lg:p-8 xl:p-10 ${
                 details.officeImageSrc ? "lg:col-span-6" : "lg:col-span-12"
               }`}
             >
@@ -167,7 +167,7 @@ export function ContactSection({
       ) : null}
 
       <section className="bg-white py-14 sm:py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:gap-8 sm:px-10 lg:grid-cols-12 lg:items-stretch lg:px-14">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:gap-8 sm:px-8 lg:grid-cols-12 lg:items-stretch lg:px-10 xl:px-14">
           <div className="relative min-h-[240px] overflow-hidden rounded-3xl sm:min-h-[320px] lg:col-span-5">
             <Image
               src="/contact/contact-team.jpg"

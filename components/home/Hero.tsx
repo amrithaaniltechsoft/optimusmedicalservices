@@ -37,7 +37,7 @@ export function Hero({
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10 sm:via-black/20 sm:to-transparent" />
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl items-end px-5 pb-10 pt-24 sm:px-10 sm:pb-12 sm:pt-28 lg:px-14">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl items-end px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28 lg:px-10 xl:px-14">
         <ScrollParallax offset={18} className="w-full">
           <motion.div
             initial="hidden"
@@ -47,7 +47,7 @@ export function Hero({
                 transition: { staggerChildren: 0.13 },
               },
             }}
-            className="flex w-full flex-col justify-between gap-7 text-white sm:gap-10 lg:flex-row lg:items-end"
+            className="flex w-full flex-col justify-between gap-7 text-white sm:gap-10 lg:flex-row lg:items-end lg:gap-8 xl:gap-10"
           >
             <div className="max-w-2xl">
               {kicker && (
@@ -59,7 +59,7 @@ export function Hero({
               {heading && (
                 <motion.h1
                   variants={fadeUp}
-                  className="font-display text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+                  className="font-display text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl"
                 >
                   {heading}
                 </motion.h1>

@@ -10,8 +10,8 @@ export function NewsGrid({ articles }: { articles: NewsArticleItem[] }) {
 
   return (
     <section className="bg-white py-14 sm:py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
-        <ScrollParallax offset={18} className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
+        <ScrollParallax offset={18} className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {articles.map((article) => (
             <a
               key={article.slug}

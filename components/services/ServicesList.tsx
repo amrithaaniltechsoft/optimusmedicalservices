@@ -14,7 +14,7 @@ export function ServicesList({ services }: { services: ServiceRecord[] }) {
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-20 lg:py-28">
       <SteppedConnectorLine />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <ScrollParallax offset={18}>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => {

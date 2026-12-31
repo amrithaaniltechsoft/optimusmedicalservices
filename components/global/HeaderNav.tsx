@@ -37,12 +37,12 @@ export function HeaderNav({
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-optimus-ink px-4 py-2.5 shadow-lg backdrop-blur-xl sm:px-7 sm:py-3.5">
-          <div className="flex items-center gap-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-optimus-ink px-4 py-2.5 shadow-lg backdrop-blur-xl sm:px-6 sm:py-3 xl:px-7 xl:py-3.5">
+          <div className="flex items-center gap-6 xl:gap-10">
             <Link
               href="/"
               aria-label="Optimus Medical Services home"
-              className="relative z-50 flex items-center"
+              className="relative z-50 flex shrink-0 items-center"
             >
               <Image
                 src="/logo/logo.png"
@@ -54,13 +54,13 @@ export function HeaderNav({
               />
             </Link>
 
-            <nav className="hidden items-center gap-7 lg:flex">
+            <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
               {navigation.map((item) =>
                 item.label === "Services" && services.length > 0 ? (
                   <div key={item.label} className="group relative">
                     <Link
                       href={item.href}
-                      className="nav-link inline-flex items-center gap-1 text-sm font-semibold !text-white transition hover:!text-white/80"
+                      className="nav-link inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold !text-white transition hover:!text-white/80 xl:text-sm"
                     >
                       {item.label}
                       <ChevronDown
@@ -86,7 +86,7 @@ export function HeaderNav({
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="nav-link text-sm font-semibold !text-white transition hover:!text-white/80"
+                    className="nav-link whitespace-nowrap text-[13px] font-semibold !text-white transition hover:!text-white/80 xl:text-sm"
                   >
                     {item.label}
                   </Link>
@@ -95,16 +95,17 @@ export function HeaderNav({
             </nav>
           </div>
 
-          <div className="hidden items-center gap-5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5">
             {displayPhone && phoneHref ? (
               <a
                 href={phoneHref}
-                className="group flex items-center gap-3 rounded-xl border border-white/15 px-3 py-1.5 pr-3 transition hover:border-white/30 hover:bg-white/10"
+                aria-label={`Call ${displayPhone}`}
+                className="group flex items-center gap-3 rounded-xl border border-white/15 p-1.5 transition hover:border-white/30 hover:bg-white/10 xl:px-3 xl:py-1.5"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-optimus-green text-white transition-transform duration-200 group-hover:scale-105">
                   <PhoneCall size={15} />
                 </span>
-                <span className="flex flex-col leading-tight">
+                <span className="hidden flex-col whitespace-nowrap leading-tight xl:flex">
                   <span className="text-sm font-semibold text-white">
                     {displayPhone}
                   </span>

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 export function ServiceStickyCard({ title }: { title: string }) {
   return (
     <aside className="min-w-0 lg:col-span-4">
-      <div className="rounded-3xl bg-optimus-navy p-6 text-white sm:p-8 lg:sticky lg:top-28">
+      <div className="rounded-3xl bg-optimus-navy p-6 text-white sm:p-8 lg:sticky lg:top-28 lg:p-6 xl:p-8">
         <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">
           Request {title}
         </h3>

@@ -19,17 +19,17 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
   return (
     <section className="relative overflow-hidden bg-optimus-paper py-14 sm:py-20 lg:py-28">
       <SteppedConnectorLine />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
-        <ScrollParallax offset={18} className="grid gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-4 lg:pb-24">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
+        <ScrollParallax offset={18} className="grid gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-3 lg:pb-6 xl:grid-cols-4 xl:pb-24">
           {visibleReviews.map((review, index) => (
             <div
               key={review.id ?? `${review.person}-${index}`}
               className={`flex h-full min-w-0 flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-5 sm:p-6 ${index % 4 === 1
-                ? "lg:translate-y-8"
+                ? "xl:translate-y-8"
                 : index % 4 === 2
-                  ? "lg:translate-y-16"
+                  ? "xl:translate-y-16"
                   : index % 4 === 3
-                    ? "lg:translate-y-24"
+                    ? "xl:translate-y-24"
                     : ""
                 }`}
             >

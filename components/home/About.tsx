@@ -72,7 +72,7 @@ export function About({
   return (
     <section id="about" className="relative overflow-hidden bg-optimus-paper py-16 sm:py-24 lg:py-32">
       <SteppedConnectorLine />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <ScrollParallax offset={16} className="text-center">
           <SectionHeading
             eyebrow={eyebrow}
@@ -157,7 +157,7 @@ export function About({
               )}
 
               {currentValue && (
-                <div className="z-10 rounded-2xl border border-white/60 bg-white/85 px-5 py-4 shadow-lg backdrop-blur-md md:absolute md:-bottom-2 md:right-4 md:min-w-[230px] md:px-6 lg:-right-8">
+                <div className="z-10 rounded-2xl border border-white/60 bg-white/85 px-5 py-4 shadow-lg backdrop-blur-md md:absolute md:-bottom-2 md:right-4 md:min-w-[230px] md:px-6 lg:-right-4 xl:-right-8">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentValue}

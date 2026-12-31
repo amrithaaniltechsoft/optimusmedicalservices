@@ -52,7 +52,7 @@ export function Button({
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
 }) {
-  const classes = `group inline-flex items-center justify-between font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-optimus-blue ${
+  const classes = `group inline-flex items-center justify-between whitespace-nowrap font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-optimus-blue ${
     disabled ? "pointer-events-none opacity-50" : ""
   } ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 

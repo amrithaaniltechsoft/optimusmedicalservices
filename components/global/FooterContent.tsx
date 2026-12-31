@@ -27,9 +27,9 @@ export function FooterContent({
   return (
     <footer className="relative overflow-hidden bg-gray-100 text-optimus-ink">
       <div className="pointer-events-none absolute -bottom-48 left-1/2 h-96 w-[720px] -translate-x-1/2 rounded-full bg-optimus-green/20 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-10 sm:pt-20 lg:px-14">
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8 sm:pt-20 lg:px-10 xl:px-14">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-12 xl:col-span-4">
             <Link href="/" aria-label="Optimus home" className="inline-block">
               <Image
                 src="/logo/logo.png"
@@ -54,7 +54,7 @@ export function FooterContent({
             </div>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3 xl:col-span-2">
             <h3 className="font-display mb-5 text-base font-semibold text-optimus-ink/60">
               Services
             </h3>
@@ -74,7 +74,7 @@ export function FooterContent({
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3 xl:col-span-2">
             <h3 className="font-display mb-5 text-base font-semibold text-optimus-ink/60">
               About
             </h3>
@@ -86,7 +86,7 @@ export function FooterContent({
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3 xl:col-span-2">
             <h3 className="font-display mb-5 text-base font-semibold text-optimus-ink/60">
               Insights
             </h3>
@@ -96,7 +96,7 @@ export function FooterContent({
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3 xl:col-span-2">
             <h3 className="font-display mb-5 text-base font-semibold text-optimus-ink/60">
               Engage
             </h3>

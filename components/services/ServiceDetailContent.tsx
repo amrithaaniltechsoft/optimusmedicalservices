@@ -14,7 +14,7 @@ export function ServiceDetailContent({
   return (
     <>
       <section className="bg-white py-14 sm:py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-14">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10 xl:gap-14 xl:px-14">
           <div className="space-y-9 sm:space-y-12 lg:col-span-8">
             {service.overview && (
               <div>

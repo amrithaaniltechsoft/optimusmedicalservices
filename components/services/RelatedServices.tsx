@@ -40,7 +40,7 @@ export function RelatedServices({
 
   return (
     <section className="border-t border-optimus-ink/10 bg-white py-14 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="section-kicker mb-2 text-optimus-muted">

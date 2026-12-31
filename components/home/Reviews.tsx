@@ -35,7 +35,7 @@ export function Reviews({ reviews }: { reviews: CustomerReviewItem[] }) {
   return (
     <section id="reviews" className="relative overflow-hidden bg-optimus-paper py-16 sm:py-24 lg:py-32">
       <SteppedConnectorLine />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Client experiences"
@@ -65,7 +65,7 @@ export function Reviews({ reviews }: { reviews: CustomerReviewItem[] }) {
             {reviews.map((review, index) => (
               <div
                 key={review.id ?? `${review.person}-${index}`}
-                className="min-w-0 shrink-0 grow-0 basis-full pl-3 sm:basis-1/2 lg:basis-1/4"
+                className="min-w-0 shrink-0 grow-0 basis-full pl-3 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
               >
                 <div className="flex h-full flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-6">
                   <div>

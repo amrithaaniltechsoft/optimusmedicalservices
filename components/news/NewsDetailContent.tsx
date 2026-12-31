@@ -14,7 +14,7 @@ export function NewsDetailContent({
   return (
     <>
       <section className="bg-white py-14 sm:py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-14">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10 xl:gap-14 xl:px-14">
           <div className="min-w-0 space-y-8 sm:space-y-10 lg:col-span-8">
             {article.image ? (
               <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
@@ -71,7 +71,7 @@ export function NewsDetailContent({
 
       {relatedArticles.length > 0 && (
         <section className="border-t border-optimus-ink/10 bg-optimus-paper py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
               <div>
                 <p className="section-kicker mb-2 text-optimus-muted">
@@ -90,7 +90,7 @@ export function NewsDetailContent({
               </Link>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
               {relatedArticles.map((other) => (
                 <a
                   key={other.slug}

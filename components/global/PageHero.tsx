@@ -29,9 +29,9 @@ export function PageHero({
           <div className="absolute inset-0 bg-gradient-to-t from-optimus-navy/90 via-optimus-navy/45 to-optimus-navy/20" />
         </>
       )}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-5 sm:gap-8 sm:px-10 lg:flex-row lg:items-end lg:px-14">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-5 sm:gap-8 sm:px-8 lg:flex-row lg:items-end lg:px-10 xl:px-14">
         <div className="max-w-3xl">
-          <h1 className="font-display mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-7xl">
+          <h1 className="font-display mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-6xl xl:text-7xl">
             {title}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-white/85 sm:mt-5 sm:text-base sm:text-white/80">

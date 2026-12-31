@@ -16,7 +16,7 @@ export function News({ articles }: { articles: NewsArticleItem[] }) {
 
   return (
     <section id="news" className="bg-white py-16 sm:py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Knowledge and insights"
@@ -30,7 +30,7 @@ export function News({ articles }: { articles: NewsArticleItem[] }) {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {displayArticles.map((article, index) => (
             <motion.a
               key={article.slug}
