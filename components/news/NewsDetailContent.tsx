@@ -13,9 +13,9 @@ export function NewsDetailContent({
 }) {
   return (
     <>
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
-          <div className="space-y-10 lg:col-span-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-14">
+          <div className="min-w-0 space-y-8 sm:space-y-10 lg:col-span-8">
             {article.image ? (
               <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
                 <Image
@@ -40,12 +40,12 @@ export function NewsDetailContent({
             </div>
 
             {article.keyTakeaways.length > 0 && (
-              <div className="border-t border-optimus-ink/10 pt-10">
+              <div className="border-t border-optimus-ink/10 pt-8 sm:pt-10">
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Key takeaways
                 </p>
                 {article.keyTakeawaysHeading ? (
-                  <h2 className="font-display text-2xl font-semibold text-optimus-ink sm:text-3xl">
+                  <h2 className="font-display text-xl font-semibold text-optimus-ink sm:text-2xl lg:text-3xl">
                     {article.keyTakeawaysHeading}
                   </h2>
                 ) : null}
@@ -70,9 +70,9 @@ export function NewsDetailContent({
       </section>
 
       {relatedArticles.length > 0 && (
-        <section className="border-t border-optimus-ink/10 bg-optimus-paper py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <section className="border-t border-optimus-ink/10 bg-optimus-paper py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
               <div>
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Keep reading
@@ -90,7 +90,7 @@ export function NewsDetailContent({
               </Link>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {relatedArticles.map((other) => (
                 <a
                   key={other.slug}
@@ -109,7 +109,7 @@ export function NewsDetailContent({
                     ) : null}
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-optimus-muted">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-optimus-muted">
                       <span>{other.category}</span>
                       <span>{other.date}</span>
                     </div>

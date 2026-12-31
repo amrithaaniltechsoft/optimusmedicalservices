@@ -59,12 +59,12 @@ export default function NewsDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-x-clip">
       <Suspense
         fallback={
           <>
-            <section className="min-h-[340px] bg-optimus-navy pb-14 pt-32 sm:min-h-[380px] sm:pb-16 sm:pt-40" />
-            <section className="min-h-[700px] bg-white py-20 sm:py-28" />
+            <section className="min-h-[280px] bg-optimus-navy pb-10 pt-24 sm:min-h-[360px] sm:pb-16 sm:pt-40 lg:min-h-[380px]" />
+            <section className="min-h-[700px] bg-white py-14 sm:py-20 lg:py-28" />
           </>
         }
       >

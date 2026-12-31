@@ -39,8 +39,8 @@ export function RelatedServices({
   }
 
   return (
-    <section className="border-t border-optimus-ink/10 bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+    <section className="border-t border-optimus-ink/10 bg-white py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="section-kicker mb-2 text-optimus-muted">
@@ -70,15 +70,15 @@ export function RelatedServices({
                 >
                   <a
                     href={`/services/${other.slug}`}
-                    className="service-card group relative flex h-[280px] flex-col justify-between overflow-hidden rounded-3xl border border-optimus-ink/40 bg-white p-6 text-optimus-ink"
+                    className="service-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-optimus-ink/25 bg-white p-6 text-optimus-ink sm:min-h-[250px] lg:h-[280px] lg:border-optimus-ink/40"
                   >
                     <div className="flex items-start justify-between">
-                      <div className="inline-flex origin-top-left transition-transform duration-300 group-hover:scale-55 [&>svg]:stroke-[0.8] [&>svg]:transition-all [&>svg]:duration-300 group-hover:[&>svg]:stroke-[1.2]">
+                      <div className="inline-flex origin-top-left transition-transform duration-300 lg:group-hover:scale-55 [&>svg]:stroke-[0.8] [&>svg]:transition-all [&>svg]:duration-300 lg:group-hover:[&>svg]:stroke-[1.2]">
                         <Icon />
                       </div>
                       <ArrowUpRight
                         size={18}
-                        className="text-optimus-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        className="text-optimus-ink/60 transition-opacity duration-200 lg:opacity-0 lg:group-hover:opacity-100"
                       />
                     </div>
 
@@ -86,7 +86,7 @@ export function RelatedServices({
                       <h3 className="max-w-sm text-lg font-semibold leading-snug tracking-tight sm:text-xl">
                         {other.title}
                       </h3>
-                      <p className="mt-0 max-h-0 translate-y-4 overflow-hidden text-sm leading-6 text-optimus-muted opacity-0 transition-all duration-300 group-hover:mt-2.5 group-hover:max-h-40 group-hover:translate-y-0 group-hover:opacity-100">
+                      <p className="mt-2 line-clamp-3 text-sm leading-6 text-optimus-muted transition-all duration-300 lg:mt-0 lg:max-h-0 lg:translate-y-4 lg:overflow-hidden lg:opacity-0 lg:line-clamp-none lg:group-hover:mt-2.5 lg:group-hover:max-h-40 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                         {other.shortDescription}
                       </p>
                     </div>
@@ -97,8 +97,8 @@ export function RelatedServices({
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between">
-          <div className="flex gap-2">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
             {otherServices.map((other, index) => (
               <button
                 key={other.slug}

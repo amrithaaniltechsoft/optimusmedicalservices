@@ -15,9 +15,9 @@ export function News({ articles }: { articles: NewsArticleItem[] }) {
   }
 
   return (
-    <section id="news" className="bg-white py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-        <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+    <section id="news" className="bg-white py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Knowledge and insights"
             title="Latest updates."
@@ -70,7 +70,7 @@ export function News({ articles }: { articles: NewsArticleItem[] }) {
           ))}
         </div>
 
-        <div className="mt-18 flex justify-center">
+        <div className="mt-12 flex justify-center sm:mt-16">
           <Button href="/news-and-updates" variant="secondary" size="md">
             Read more
           </Button>

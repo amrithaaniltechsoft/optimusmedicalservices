@@ -35,10 +35,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--page-bg);
   color: var(--text-primary);
   font-family: var(--font-sans), sans-serif;

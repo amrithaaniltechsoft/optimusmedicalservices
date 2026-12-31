@@ -10,7 +10,7 @@ export function NewsDetailHero({
   description: string;
 }) {
   return (
-    <section className="relative flex min-h-[340px] items-center overflow-hidden bg-optimus-navy pb-14 pt-32 text-white sm:min-h-[380px] sm:pb-16 sm:pt-40">
+    <section className="relative flex min-h-[280px] items-center overflow-hidden bg-optimus-navy pb-10 pt-24 text-white sm:min-h-[360px] sm:pb-16 sm:pt-40 lg:min-h-[380px]">
       <div className="pointer-events-none absolute -left-24 -top-32 h-80 w-[440px] rounded-full bg-optimus-blue/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-24 h-80 w-[480px] rounded-full bg-optimus-green/15 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 -top-32 size-[460px] rounded-full border border-white/10" />
@@ -27,15 +27,15 @@ export function NewsDetailHero({
         <rect width="100%" height="100%" fill="url(#news-hero-grid)" />
       </svg>
 
-      <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14">
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-10 lg:px-14">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center text-xs font-medium tracking-wide text-white/90">
+          <span className="inline-flex flex-wrap items-center justify-center text-xs font-medium tracking-wide text-white/90">
             {category} · {date}
           </span>
-          <h1 className="font-display mt-5 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="font-display mt-4 text-balance text-2xl font-semibold leading-[1.12] tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
             {title}
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-base">
             {description}
           </p>
         </div>

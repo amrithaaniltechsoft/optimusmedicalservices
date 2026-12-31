@@ -13,9 +13,9 @@ export function ServiceDetailContent({
 }) {
   return (
     <>
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
-          <div className="space-y-12 lg:col-span-8">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-14">
+          <div className="space-y-9 sm:space-y-12 lg:col-span-8">
             {service.overview && (
               <div>
                 <p className="section-kicker mb-2 text-optimus-muted">Overview</p>
@@ -43,7 +43,7 @@ export function ServiceDetailContent({
             ) : null}
 
             {service.highlights.length > 0 && (
-              <div className="border-t border-optimus-ink/10 pt-10">
+              <div className="border-t border-optimus-ink/10 pt-8 sm:pt-10">
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Verification scope
                 </p>
@@ -68,7 +68,7 @@ export function ServiceDetailContent({
             )}
 
             {service.process.length > 0 && (
-              <div className="border-t border-optimus-ink/10 pt-10">
+              <div className="border-t border-optimus-ink/10 pt-8 sm:pt-10">
                 <p className="section-kicker mb-2 text-optimus-muted">
                   Our workflow
                 </p>
@@ -77,7 +77,7 @@ export function ServiceDetailContent({
                     {service.processHeading}
                   </h2>
                 ) : null}
-                <div className="mt-6 grid gap-8 sm:grid-cols-2">
+                <div className="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-8">
                   {service.process.map((item, idx) => (
                     <div key={`${item.step}-${idx}`}>
                       <span className="font-editorial text-2xl font-semibold text-optimus-blue">

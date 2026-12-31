@@ -33,10 +33,10 @@ export function Reviews({ reviews }: { reviews: CustomerReviewItem[] }) {
   }
 
   return (
-    <section id="reviews" className="relative overflow-hidden bg-optimus-paper py-24 sm:py-32">
+    <section id="reviews" className="relative overflow-hidden bg-optimus-paper py-16 sm:py-24 lg:py-32">
       <SteppedConnectorLine />
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-        <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Client experiences"
             title={
@@ -119,8 +119,8 @@ export function Reviews({ reviews }: { reviews: CustomerReviewItem[] }) {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between">
-          <div className="flex gap-2">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
             {reviews.map((review, index) => (
               <button
                 key={review.id ?? `${review.person}-${index}`}

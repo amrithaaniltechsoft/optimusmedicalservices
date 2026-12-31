@@ -58,12 +58,12 @@ export default function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-x-clip">
       <Suspense
         fallback={
           <>
-            <section className="min-h-[320px] bg-optimus-navy pb-10 pt-28 sm:min-h-[360px] sm:pb-12 sm:pt-32" />
-            <section className="min-h-[700px] bg-white py-20 sm:py-28" />
+            <section className="min-h-[260px] bg-optimus-navy pb-8 pt-24 sm:min-h-[340px] sm:pb-12 sm:pt-32 lg:min-h-[360px]" />
+            <section className="min-h-[700px] bg-white py-14 sm:py-20 lg:py-28" />
           </>
         }
       >

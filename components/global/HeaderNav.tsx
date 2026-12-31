@@ -31,12 +31,13 @@ export function HeaderNav({
   services?: HeaderServiceLink[];
 }) {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const displayPhone = formatShortPhone(phone);
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-optimus-ink px-5 py-3.5 shadow-lg backdrop-blur-xl sm:px-7">
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-optimus-ink px-4 py-2.5 shadow-lg backdrop-blur-xl sm:px-7 sm:py-3.5">
           <div className="flex items-center gap-10">
             <Link
               href="/"
@@ -49,7 +50,7 @@ export function HeaderNav({
                 width={180}
                 height={70}
                 preload
-                className="h-11 w-auto object-contain sm:h-12"
+                className="h-9 w-auto object-contain sm:h-11 md:h-12"
               />
             </Link>
 
@@ -135,28 +136,85 @@ export function HeaderNav({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="absolute left-0 right-0 top-full overflow-hidden bg-white shadow-lg lg:hidden"
+              className="mx-3 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-optimus-ink/10 bg-white shadow-xl sm:mx-6 lg:hidden"
             >
-              <div className="flex flex-col px-6 pb-7 pt-3">
-                {navigation.map((item, index) => (
-                  <motion.a
-                    key={item.label}
-                    initial={{ opacity: 0, x: -15 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.06 }}
-                    href={item.href}
+              <div className="flex flex-col px-5 pb-6 pt-2 sm:px-6">
+                {navigation.map((item, index) =>
+                  item.label === "Services" && services.length > 0 ? (
+                    <div
+                      key={item.label}
+                      className="border-b border-optimus-blue-light py-3.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="text-base font-semibold text-optimus-ink"
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setServicesOpen((prev) => !prev)}
+                          aria-label="Toggle services submenu"
+                          aria-expanded={servicesOpen}
+                          className="flex size-8 items-center justify-center rounded-lg text-optimus-ink/70 hover:bg-optimus-paper"
+                        >
+                          <ChevronDown
+                            size={16}
+                            className={`transition-transform duration-200 ${
+                              servicesOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
+                      {servicesOpen ? (
+                        <div className="mt-2 flex flex-col gap-1 border-l-2 border-optimus-blue-light pl-3">
+                          {services.map((service) => (
+                            <Link
+                              key={service.href}
+                              href={service.href}
+                              onClick={() => setOpen(false)}
+                              className="rounded-lg px-2 py-1.5 text-sm font-medium text-optimus-muted hover:text-optimus-ink"
+                            >
+                              {service.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <motion.a
+                      key={item.label}
+                      initial={{ opacity: 0, x: -15 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="border-b border-optimus-blue-light py-3.5 text-base font-semibold text-optimus-ink"
+                    >
+                      {item.label}
+                    </motion.a>
+                  ),
+                )}
+                {displayPhone && phoneHref ? (
+                  <a
+                    href={phoneHref}
                     onClick={() => setOpen(false)}
-                    className="border-b border-optimus-blue-light py-4 text-base font-semibold text-optimus-ink"
+                    className="mt-4 flex items-center gap-3 rounded-xl border border-optimus-ink/10 bg-optimus-paper px-4 py-3 text-sm font-semibold text-optimus-ink"
                   >
-                    {item.label}
-                  </motion.a>
-                ))}
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-optimus-green text-white">
+                      <PhoneCall size={15} />
+                    </span>
+                    <span>{displayPhone} · 24/7 Support</span>
+                  </a>
+                ) : null}
                 <Button
                   href="/contact"
                   variant="primary"
                   size="md"
                   onClick={() => setOpen(false)}
-                  className="mt-6 w-full"
+                  className="mt-4 w-full"
                 >
                   Get a free quote
                 </Button>

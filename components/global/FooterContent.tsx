@@ -27,16 +27,16 @@ export function FooterContent({
   return (
     <footer className="relative overflow-hidden bg-gray-100 text-optimus-ink">
       <div className="pointer-events-none absolute -bottom-48 left-1/2 h-96 w-[720px] -translate-x-1/2 rounded-full bg-optimus-green/20 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-20 sm:px-10 lg:px-14">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-10 sm:pt-20 lg:px-14">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" aria-label="Optimus home" className="inline-block">
               <Image
                 src="/logo/logo.png"
                 alt="Optimus Medical Services"
                 width={180}
                 height={70}
-                className="h-18 w-auto object-contain"
+                className="h-14 w-auto object-contain sm:h-18"
               />
             </Link>
 
@@ -142,7 +142,7 @@ export function FooterContent({
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-optimus-ink/10 pt-7 text-sm text-optimus-ink/85 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-optimus-ink/10 pt-7 text-sm text-optimus-ink/85 sm:mt-16 md:flex-row md:items-center">
           <p>
             © {year ? `${year} ` : ""}Optimus Medical Services | All Rights Reserved.
           </p>

@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/Button";
 
 export function ServiceStickyCard({ title }: { title: string }) {
   return (
-    <aside className="lg:col-span-4">
-      <div className="rounded-3xl bg-optimus-navy p-8 text-white lg:sticky lg:top-28">
-        <h3 className="font-display text-2xl font-semibold text-white">
+    <aside className="min-w-0 lg:col-span-4">
+      <div className="rounded-3xl bg-optimus-navy p-6 text-white sm:p-8 lg:sticky lg:top-28">
+        <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">
           Request {title}
         </h3>
         <p className="mt-3 text-sm leading-6 text-white/75">
@@ -14,15 +14,15 @@ export function ServiceStickyCard({ title }: { title: string }) {
         </p>
 
         <div className="mt-6 space-y-3 border-t border-white/15 pt-6 text-sm">
-          <div className="flex justify-between text-white/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-white/80">
             <span>Medical Panel</span>
             <span className="font-semibold text-white">30–35 Doctors</span>
           </div>
-          <div className="flex justify-between text-white/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-white/80">
             <span>Field Network</span>
             <span className="font-semibold text-white">150–200 Investigators</span>
           </div>
-          <div className="flex justify-between text-white/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-white/80">
             <span>Availability</span>
             <span className="font-semibold text-optimus-green">24/7 Support</span>
           </div>

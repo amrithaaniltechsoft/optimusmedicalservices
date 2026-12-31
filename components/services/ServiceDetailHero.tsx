@@ -66,7 +66,7 @@ export function ServiceDetailHero({
   description: string;
 }) {
   return (
-    <section className="relative flex min-h-[320px] items-end overflow-hidden bg-optimus-navy pb-10 pt-28 text-white sm:min-h-[360px] sm:pb-12 sm:pt-32">
+    <section className="relative flex min-h-[260px] items-end overflow-hidden bg-optimus-navy pb-8 pt-24 text-white sm:min-h-[340px] sm:pb-12 sm:pt-32 lg:min-h-[360px]">
       {/* <div className="pointer-events-none absolute -left-24 -top-32 h-80 w-[440px] rounded-full bg-optimus-blue/25 blur-3xl" /> */}
       {/* <div className="pointer-events-none absolute -bottom-40 -right-24 h-80 w-[480px] rounded-full bg-optimus-green/15 blur-3xl" /> */}
       <div className="pointer-events-none absolute -right-32 -top-32 size-[460px] rounded-full border border-white/10" />
@@ -82,12 +82,12 @@ export function ServiceDetailHero({
         </defs>
         <rect width="100%" height="100%" fill="url(#service-hero-grid)" />
       </svg>
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-6 sm:px-10 lg:flex-row lg:items-end lg:px-14">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-5 sm:gap-8 sm:px-10 lg:flex-row lg:items-end lg:px-14">
         <div className="max-w-3xl">
-          <h1 className="font-display mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="font-display mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-base">
             {description}
           </p>
         </div>

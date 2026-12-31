@@ -23,7 +23,7 @@ export function Hero({
   description,
 }: HeroProps) {
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden bg-optimus-navy">
+    <section id="home" className="relative min-h-[100svh] overflow-hidden bg-optimus-navy">
       {imageSrc ? (
         <Image
           src={imageSrc}
@@ -35,9 +35,9 @@ export function Hero({
           className="object-cover"
         />
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10 sm:via-black/20 sm:to-transparent" />
 
-      <div className="relative mx-auto flex min-h-screen max-w-7xl items-end px-6 pb-12 pt-28 sm:px-10 lg:px-14">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl items-end px-5 pb-10 pt-24 sm:px-10 sm:pb-12 sm:pt-28 lg:px-14">
         <ScrollParallax offset={18} className="w-full">
           <motion.div
             initial="hidden"
@@ -47,11 +47,11 @@ export function Hero({
                 transition: { staggerChildren: 0.13 },
               },
             }}
-            className="flex w-full flex-col justify-between gap-10 text-white lg:flex-row lg:items-end"
+            className="flex w-full flex-col justify-between gap-7 text-white sm:gap-10 lg:flex-row lg:items-end"
           >
             <div className="max-w-2xl">
               {kicker && (
-                <motion.p variants={fadeUp} className="section-kicker mb-4 !text-white">
+                <motion.p variants={fadeUp} className="section-kicker mb-3 !text-white sm:mb-4">
                   {kicker}
                 </motion.p>
               )}
@@ -59,14 +59,14 @@ export function Hero({
               {heading && (
                 <motion.h1
                   variants={fadeUp}
-                  className="font-display text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+                  className="font-display text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
                 >
                   {heading}
                 </motion.h1>
               )}
             </div>
 
-            <div className="flex flex-col items-start gap-6 lg:max-w-md lg:items-end lg:text-right">
+            <div className="flex flex-col items-start gap-5 sm:gap-6 lg:max-w-md lg:items-end lg:text-right">
               {description && (
                 <motion.p
                   variants={fadeUp}
@@ -78,7 +78,7 @@ export function Hero({
 
               <motion.div
                 variants={fadeUp}
-                className="flex flex-wrap items-center gap-3 lg:justify-end"
+                className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:justify-end"
               >
                 <Button href="#about" variant="primary" size="md">
                   Discover Optimus

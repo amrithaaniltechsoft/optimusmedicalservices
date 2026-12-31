@@ -17,14 +17,14 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
   }
 
   return (
-    <section className="relative overflow-hidden bg-optimus-paper py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-optimus-paper py-14 sm:py-20 lg:py-28">
       <SteppedConnectorLine />
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-        <ScrollParallax offset={18} className="grid gap-4 pb-20 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
+        <ScrollParallax offset={18} className="grid gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-4 lg:pb-24">
           {visibleReviews.map((review, index) => (
             <div
               key={review.id ?? `${review.person}-${index}`}
-              className={`flex h-full flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-6 ${index % 4 === 1
+              className={`flex h-full min-w-0 flex-col justify-between rounded-3xl border border-optimus-ink/10 bg-white p-5 sm:p-6 ${index % 4 === 1
                 ? "lg:translate-y-8"
                 : index % 4 === 2
                   ? "lg:translate-y-16"
@@ -34,7 +34,7 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
                 }`}
             >
               <div>
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-4 flex items-center justify-between sm:mb-6">
                   <div className="flex gap-1 text-optimus-green">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <span
@@ -60,7 +60,7 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center gap-4 border-t border-optimus-ink/10 pt-6">
+              <div className="mt-6 flex items-center gap-3.5 border-t border-optimus-ink/10 pt-5 sm:mt-8 sm:gap-4 sm:pt-6">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-optimus-navy text-xs font-semibold text-white">
                   {review.person
                     .split(" ")
@@ -68,7 +68,7 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
                     .join("")
                     .slice(0, 2)}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-optimus-ink">
                     {review.person}
                   </p>
@@ -80,7 +80,7 @@ export function ReviewsGrid({ reviews }: { reviews: CustomerReviewItem[] }) {
         </ScrollParallax>
 
         {hasMore && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center lg:mt-10">
             <Button
               variant="secondary"
               size="md"

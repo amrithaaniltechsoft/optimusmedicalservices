@@ -14,10 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AboutUsPage() {
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-x-clip">
       <Suspense
         fallback={
-          <section className="min-h-[540px] bg-optimus-navy pb-14 pt-36 sm:min-h-[620px] sm:pb-16 sm:pt-44" />
+          <section className="min-h-[420px] bg-optimus-navy pb-10 pt-28 sm:min-h-[540px] sm:pb-14 sm:pt-36 lg:min-h-[620px] lg:pb-16 lg:pt-44" />
         }
       >
         <DynamicPageHero pageKey="about-us" />

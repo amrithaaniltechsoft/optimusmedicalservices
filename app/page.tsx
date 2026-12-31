@@ -16,12 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="min-h-screen overflow-x-clip">
       <Suspense
         fallback={
           <section
             id="home"
-            className="relative min-h-screen overflow-hidden bg-optimus-navy"
+            className="relative min-h-[100svh] overflow-hidden bg-optimus-navy"
           />
         }
       >
