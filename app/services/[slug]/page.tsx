@@ -3,7 +3,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailHero } from "@/components/services/ServiceDetailHero";
 import { ServiceDetailContent } from "@/components/services/ServiceDetailContent";
-import { getServiceDetailBySlug } from "@/lib/services";
+import { getServiceDetailBySlug, getServicesList } from "@/lib/services";
+
+export async function generateStaticParams() {
+  const services = await getServicesList();
+  if (services.length === 0) {
+    return [{ slug: "__placeholder__" }];
+  }
+
+  return services.map((service) => ({ slug: service.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -34,6 +43,9 @@ async function ServiceDetailView({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "__placeholder__") {
+    notFound();
+  }
   const { service, related } = await getServiceDetailBySlug(slug);
 
   if (!service) {

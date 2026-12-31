@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import { SteppedConnectorLine } from "@/components/ui/SteppedConnectorLine";
@@ -20,7 +21,7 @@ export function ServicesList({ services }: { services: ServiceRecord[] }) {
             {services.map((service) => {
               const Icon = getServiceIcon(service.number);
               return (
-                <a
+                <Link
                   key={service.slug}
                   href={`/services/${service.slug}`}
                   className="service-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-optimus-ink/25 bg-white p-6 text-optimus-ink sm:min-h-[240px] lg:min-h-[260px] lg:border-optimus-ink/40"
@@ -43,7 +44,7 @@ export function ServicesList({ services }: { services: ServiceRecord[] }) {
                       {service.shortDescription}
                     </p>
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAdminBaseUrl } from "@/lib/admin-api";
 
 type ContactPayload = {
+  service?: unknown;
   name?: unknown;
   email?: unknown;
   phone?: unknown;
@@ -24,10 +25,18 @@ export async function POST(request: Request) {
     );
   }
 
+  const service = typeof body.service === "string" ? body.service.trim() : "";
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
+
+  if (service.length > 255) {
+    return NextResponse.json(
+      { ok: false, error: "Selected service must be 255 characters or fewer." },
+      { status: 400 },
+    );
+  }
 
   if (!name || name.length > 255) {
     return NextResponse.json(
@@ -71,6 +80,7 @@ export async function POST(request: Request) {
         Accept: "application/json",
       },
       body: JSON.stringify({
+        service: service || null,
         name,
         email,
         phone: phone || null,

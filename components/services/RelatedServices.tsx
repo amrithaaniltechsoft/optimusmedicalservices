@@ -68,7 +68,7 @@ export function RelatedServices({
                   key={other.slug}
                   className="min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 lg:basis-1/3"
                 >
-                  <a
+                  <Link
                     href={`/services/${other.slug}`}
                     className="service-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-optimus-ink/25 bg-white p-6 text-optimus-ink sm:min-h-[250px] lg:h-[280px] lg:border-optimus-ink/40"
                   >
@@ -90,7 +90,7 @@ export function RelatedServices({
                         {other.shortDescription}
                       </p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               );
             })}

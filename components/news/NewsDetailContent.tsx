@@ -92,7 +92,7 @@ export function NewsDetailContent({
 
             <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
               {relatedArticles.map((other) => (
-                <a
+                <Link
                   key={other.slug}
                   href={`/news-and-updates/${other.slug}`}
                   className="group block overflow-hidden rounded-3xl border border-optimus-ink/10 bg-white"
@@ -117,7 +117,7 @@ export function NewsDetailContent({
                       {other.title}
                     </h3>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

@@ -3,7 +3,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NewsDetailHero } from "@/components/news/NewsDetailHero";
 import { NewsDetailContent } from "@/components/news/NewsDetailContent";
-import { getNewsArticleBySlug } from "@/lib/news";
+import { getNewsArticleBySlug, getNewsArticles } from "@/lib/news";
+
+export async function generateStaticParams() {
+  const articles = await getNewsArticles();
+  if (articles.length === 0) {
+    return [{ slug: "__placeholder__" }];
+  }
+
+  return articles.map((article) => ({ slug: article.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -34,6 +43,9 @@ async function NewsDetailView({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "__placeholder__") {
+    notFound();
+  }
   const { article, related } = await getNewsArticleBySlug(slug);
 
   if (!article) {

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 type ButtonVariant = "primary" | "secondary" | "tertiary";
@@ -68,6 +69,14 @@ export function Button({
   );
 
   if (href) {
+    if (href.startsWith("/")) {
+      return (
+        <Link href={href} onClick={onClick} aria-disabled={disabled} className={classes}>
+          {content}
+        </Link>
+      );
+    }
+
     return (
       <a href={href} onClick={onClick} aria-disabled={disabled} className={classes}>
         {content}

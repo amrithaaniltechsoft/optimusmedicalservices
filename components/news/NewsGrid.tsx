@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import type { NewsArticleItem } from "@/lib/news";
@@ -13,7 +14,7 @@ export function NewsGrid({ articles }: { articles: NewsArticleItem[] }) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <ScrollParallax offset={18} className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {articles.map((article) => (
-            <a
+            <Link
               key={article.slug}
               href={`/news-and-updates/${article.slug}`}
               className="article-card group block overflow-hidden rounded-3xl border border-optimus-ink/10 bg-optimus-paper"
@@ -42,7 +43,7 @@ export function NewsGrid({ articles }: { articles: NewsArticleItem[] }) {
                   <ArrowRight size={14} />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </ScrollParallax>
       </div>
