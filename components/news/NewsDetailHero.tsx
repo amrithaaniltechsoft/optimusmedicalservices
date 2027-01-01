@@ -1,3 +1,5 @@
+import { hasHtmlTags, sanitizeRichHtml } from "@/lib/sanitize-html";
+
 export function NewsDetailHero({
   category,
   date,
@@ -7,8 +9,10 @@ export function NewsDetailHero({
   category: string;
   date: string;
   title: string;
-  description: string;
+  description?: string;
 }) {
+  const hasHtml = description ? hasHtmlTags(description) : false;
+
   return (
     <section className="relative flex min-h-[280px] items-center overflow-hidden bg-optimus-navy pb-10 pt-24 text-white sm:min-h-[360px] sm:pb-16 sm:pt-40 lg:min-h-[380px]">
       <div className="pointer-events-none absolute -left-24 -top-32 h-80 w-[440px] rounded-full bg-optimus-blue/25 blur-3xl" />
@@ -29,15 +33,28 @@ export function NewsDetailHero({
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex flex-wrap items-center justify-center text-xs font-medium tracking-wide text-white/90">
-            {category} · {date}
-          </span>
+          {[category, date].filter(Boolean).length > 0 ? (
+            <span className="inline-flex flex-wrap items-center justify-center text-xs font-medium tracking-wide text-white/90">
+              {[category, date].filter(Boolean).join(" · ")}
+            </span>
+          ) : null}
           <h1 className="font-display mt-4 text-balance text-2xl font-semibold leading-[1.12] tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
             {title}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-base">
-            {description}
-          </p>
+          {description ? (
+            hasHtml ? (
+              <div
+                className="rich-excerpt mx-auto mt-4 max-w-2xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-base [&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:font-display [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:text-white sm:[&_h1]:text-4xl [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white sm:[&_h2]:text-3xl [&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-white sm:[&_h3]:text-2xl [&_h4]:mt-3 [&_h4]:mb-1 [&_h4]:font-display [&_h4]:text-lg [&_h4]:font-semibold [&_h4]:text-white"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeRichHtml(description),
+                }}
+              />
+            ) : (
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-base">
+                {description}
+              </p>
+            )
+          ) : null}
         </div>
       </div>
     </section>

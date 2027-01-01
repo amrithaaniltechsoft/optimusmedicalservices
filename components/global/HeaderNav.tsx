@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
+import { Menu, PhoneCall, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { formatShortPhone } from "@/lib/contact-format";
 
@@ -23,14 +23,11 @@ export interface HeaderServiceLink {
 export function HeaderNav({
   phone,
   phoneHref,
-  services = [],
 }: {
   phone?: string;
   phoneHref?: string;
-  services?: HeaderServiceLink[];
 }) {
   const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const displayPhone = formatShortPhone(phone);
 
   return (
@@ -54,43 +51,15 @@ export function HeaderNav({
             </Link>
 
             <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
-              {navigation.map((item) =>
-                item.label === "Services" && services.length > 0 ? (
-                  <div key={item.label} className="group relative">
-                    <Link
-                      href={item.href}
-                      className="nav-link inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold !text-white transition hover:!text-white/80 xl:text-sm"
-                    >
-                      {item.label}
-                      <ChevronDown
-                        size={14}
-                        className="transition-transform duration-200 group-hover:rotate-180"
-                      />
-                    </Link>
-                    <div className="pointer-events-none invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                      <div className="w-64 rounded-2xl border border-white/10 bg-optimus-ink p-2 shadow-xl backdrop-blur-2xl">
-                        {services.map((service) => (
-                          <Link
-                            key={service.href}
-                            href={service.href}
-                            className="block rounded-xl px-3.5 py-2 text-sm font-medium !text-white/85 transition hover:bg-white/10 hover:!text-white"
-                          >
-                            {service.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="nav-link whitespace-nowrap text-[13px] font-semibold !text-white transition hover:!text-white/80 xl:text-sm"
-                  >
-                    {item.label}
-                  </Link>
-                )
-              )}
+              {navigation.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="nav-link whitespace-nowrap text-[13px] font-semibold !text-white transition hover:!text-white/80 xl:text-sm"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </nav>
           </div>
 
@@ -135,64 +104,19 @@ export function HeaderNav({
               className="mx-3 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-optimus-ink/10 bg-white shadow-xl sm:mx-6 lg:hidden"
             >
               <div className="flex flex-col px-5 pb-6 pt-2 sm:px-6">
-                {navigation.map((item, index) =>
-                  item.label === "Services" && services.length > 0 ? (
-                    <div
-                      key={item.label}
-                      className="border-b border-optimus-blue-light py-3.5"
-                    >
-                      <div className="flex items-center justify-between">
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpen(false)}
-                          className="text-base font-semibold text-optimus-ink"
-                        >
-                          {item.label}
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => setServicesOpen((prev) => !prev)}
-                          aria-label="Toggle services submenu"
-                          aria-expanded={servicesOpen}
-                          className="flex size-8 items-center justify-center rounded-lg text-optimus-ink/70 hover:bg-optimus-paper"
-                        >
-                          <ChevronDown
-                            size={16}
-                            className={`transition-transform duration-200 ${
-                              servicesOpen ? "rotate-180" : ""
-                            }`}
-                          />
-                        </button>
-                      </div>
-                      {servicesOpen ? (
-                        <div className="mt-2 flex flex-col gap-1 border-l-2 border-optimus-blue-light pl-3">
-                          {services.map((service) => (
-                            <Link
-                              key={service.href}
-                              href={service.href}
-                              onClick={() => setOpen(false)}
-                              className="rounded-lg px-2 py-1.5 text-sm font-medium text-optimus-muted hover:text-optimus-ink"
-                            >
-                              {service.label}
-                            </Link>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : (
-                    <motion.a
-                      key={item.label}
-                      initial={{ opacity: 0, x: -15 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="border-b border-optimus-blue-light py-3.5 text-base font-semibold text-optimus-ink"
-                    >
-                      {item.label}
-                    </motion.a>
-                  ),
-                )}
+                {navigation.map((item, index) => (
+                  <motion.a
+                    key={item.label}
+                    initial={{ opacity: 0, x: -15 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="border-b border-optimus-blue-light py-3.5 text-base font-semibold text-optimus-ink"
+                  >
+                    {item.label}
+                  </motion.a>
+                ))}
                 {displayPhone && phoneHref ? (
                   <a
                     href={phoneHref}

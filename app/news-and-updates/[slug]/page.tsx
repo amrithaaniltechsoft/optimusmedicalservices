@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { NewsDetailHero } from "@/components/news/NewsDetailHero";
 import { NewsDetailContent } from "@/components/news/NewsDetailContent";
 import { getNewsArticleBySlug, getNewsArticles } from "@/lib/news";
+import { stripHtmlTags } from "@/lib/sanitize-html";
 
 export async function generateStaticParams() {
   const articles = await getNewsArticles();
@@ -30,9 +31,11 @@ export async function generateMetadata({
     .map((item) => item.trim())
     .filter(Boolean);
 
+  const plainExcerpt = stripHtmlTags(article.excerpt);
+
   return {
     title: article.metaTitle || article.title,
-    description: article.metaDescription || article.excerpt,
+    description: article.metaDescription || plainExcerpt,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
   };
 }
@@ -58,7 +61,6 @@ async function NewsDetailView({
         category={article.category}
         date={article.date}
         title={article.title}
-        description={article.excerpt}
       />
       <NewsDetailContent article={article} relatedArticles={related} />
     </>

@@ -57,8 +57,8 @@ export function FooterContent({
               Services
             </h3>
             <ul className="space-y-3.5 text-md font-bold text-optimus-ink">
-              {services.slice(0, 4).map((service) => (
-                <li key={service.href}>
+              {services.slice(0, 3).map((service) => (
+                <li key={`${service.label}-${service.href}`}>
                   <Link href={service.href} className="transition hover:text-optimus-ink">
                     {service.label}
                   </Link>

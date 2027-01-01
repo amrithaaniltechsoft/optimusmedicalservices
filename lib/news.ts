@@ -6,6 +6,7 @@ export interface NewsArticleItem {
   category: string;
   date: string;
   image: string;
+  galleryImages: string[];
   excerpt: string;
   paragraphs: string[];
   keyTakeawaysHeading: string;
@@ -22,6 +23,7 @@ interface ApiNewsArticle {
   category?: string | null;
   date?: string | null;
   image_url?: string | null;
+  gallery_images?: string[] | null;
   excerpt?: string | null;
   paragraphs?: string[] | null;
   key_takeaways_heading?: string | null;
@@ -53,6 +55,9 @@ function mapApiArticle(item: ApiNewsArticle): NewsArticleItem | null {
     category: item.category?.trim() || "",
     date: item.date?.trim() || "",
     image: item.image_url?.trim() || "",
+    galleryImages: (item.gallery_images ?? [])
+      .map((url) => url.trim())
+      .filter(Boolean),
     excerpt: item.excerpt?.trim() || "",
     paragraphs: (item.paragraphs ?? []).map((p) => p.trim()).filter(Boolean),
     keyTakeawaysHeading:

@@ -25,9 +25,9 @@ async function FooterWithContact() {
       phone2Href={details?.phone2Href}
       email={details?.email}
       address={details?.address}
-      services={services.map((service) => ({
+      services={services.slice(0, 3).map((service) => ({
         label: service.title,
-        href: `/services/${service.slug}`,
+        href: "/services",
       }))}
       year={year}
     />

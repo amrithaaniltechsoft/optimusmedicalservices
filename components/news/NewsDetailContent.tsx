@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { NewsDetailGallery } from "@/components/news/NewsDetailGallery";
 import { ServiceStickyCard } from "@/components/services/ServiceStickyCard";
+import { hasHtmlTags, sanitizeRichHtml } from "@/lib/sanitize-html";
 import type { NewsArticleItem } from "@/lib/news";
 
 export function NewsDetailContent({
@@ -11,58 +13,31 @@ export function NewsDetailContent({
   article: NewsArticleItem;
   relatedArticles: NewsArticleItem[];
 }) {
+  const mainImages = [article.image, ...article.galleryImages].filter(
+    (src, index, arr) => Boolean(src) && arr.indexOf(src) === index,
+  );
+
   return (
     <>
       <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10 xl:gap-14 xl:px-14">
           <div className="min-w-0 space-y-8 sm:space-y-10 lg:col-span-8">
-            {article.image ? (
-              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
-                <Image
-                  src={article.image}
-                  alt={article.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover"
+            <NewsDetailGallery images={mainImages} title={article.title} />
+
+            {article.excerpt ? (
+              hasHtmlTags(article.excerpt) ? (
+                <div
+                  className="rich-content"
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeRichHtml(article.excerpt),
+                  }}
                 />
-              </div>
+              ) : (
+                <p className="whitespace-pre-line text-base font-medium leading-7 text-optimus-ink sm:text-lg">
+                  {article.excerpt}
+                </p>
+              )
             ) : null}
-
-            <div className="space-y-5">
-              {article.paragraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="text-sm leading-7 text-optimus-muted sm:text-base"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            {article.keyTakeaways.length > 0 && (
-              <div className="border-t border-optimus-ink/10 pt-8 sm:pt-10">
-                <p className="section-kicker mb-2 text-optimus-muted">
-                  Key takeaways
-                </p>
-                {article.keyTakeawaysHeading ? (
-                  <h2 className="font-display text-xl font-semibold text-optimus-ink sm:text-2xl lg:text-3xl">
-                    {article.keyTakeawaysHeading}
-                  </h2>
-                ) : null}
-                <ul className="mt-6 space-y-3.5">
-                  {article.keyTakeaways.map((item) => (
-                    <li key={item} className="flex items-start gap-3.5">
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-optimus-green-light text-optimus-ink">
-                        <Check size={14} strokeWidth={2.5} />
-                      </span>
-                      <span className="text-sm leading-6 text-optimus-ink sm:text-base">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
 
           <ServiceStickyCard title="Claims Verification" />

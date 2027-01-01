@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 import { SteppedConnectorLine } from "@/components/ui/SteppedConnectorLine";
 import { getServiceIcon } from "@/components/services/ServiceIcons";
@@ -16,35 +15,61 @@ export function ServicesList({ services }: { services: ServiceRecord[] }) {
     <section className="relative overflow-hidden bg-white py-14 sm:py-20 lg:py-28">
       <SteppedConnectorLine />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-optimus-green">
+            OUR SERVICES
+          </p>
+          <p className="mt-3 text-base leading-7 text-optimus-muted sm:text-lg">
+            We provide comprehensive insurance support, claims management,
+            investigation and fraud analytics services to insurance companies
+            and corporate organisations.
+          </p>
+        </div>
+
         <ScrollParallax offset={18}>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => {
+          <div className="grid gap-6 lg:grid-cols-3">
+            {services.map((service, index) => {
               const Icon = getServiceIcon(service.number);
               return (
-                <Link
+                <article
                   key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="service-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-optimus-ink/25 bg-white p-6 text-optimus-ink sm:min-h-[240px] lg:min-h-[260px] lg:border-optimus-ink/40"
+                  id={service.slug}
+                  className="scroll-mt-28 flex h-full flex-col rounded-3xl border border-optimus-ink/15 bg-optimus-paper p-6 text-optimus-ink sm:p-8"
                 >
-                  <div className="flex items-start justify-between">
-                    <div className="inline-flex origin-top-left transition-transform duration-300 lg:group-hover:scale-55 [&>svg]:stroke-[0.8] [&>svg]:transition-all [&>svg]:duration-300 lg:group-hover:[&>svg]:stroke-[1.2]">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="inline-flex origin-top-left scale-75 [&>svg]:stroke-[1]">
                       <Icon />
                     </div>
-                    <ArrowUpRight
-                      size={18}
-                      className="text-optimus-ink/60 transition-opacity duration-200 lg:opacity-0 lg:group-hover:opacity-100"
-                    />
+                    <span className="font-display text-sm font-semibold text-optimus-blue">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
 
-                  <div className="mt-4">
-                    <h3 className="max-w-sm text-lg font-semibold leading-snug tracking-tight sm:text-xl">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-optimus-muted transition-all duration-300 lg:mt-0 lg:max-h-0 lg:translate-y-4 lg:overflow-hidden lg:opacity-0 lg:line-clamp-none lg:group-hover:mt-2.5 lg:group-hover:max-h-40 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                  <h2 className="font-display mt-4 text-xl font-semibold leading-snug tracking-tight text-optimus-ink sm:text-2xl">
+                    {index + 1}. {service.title}
+                  </h2>
+
+                  {service.shortDescription ? (
+                    <p className="mt-2.5 text-sm leading-6 text-optimus-muted">
                       {service.shortDescription}
                     </p>
-                  </div>
-                </Link>
+                  ) : null}
+
+                  {service.highlights.length > 0 ? (
+                    <ul className="mt-6 space-y-3 border-t border-optimus-ink/10 pt-6">
+                      {service.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-optimus-green-light text-optimus-ink">
+                            <Check size={12} strokeWidth={2.5} />
+                          </span>
+                          <span className="text-sm leading-6 text-optimus-ink">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
               );
             })}
           </div>
