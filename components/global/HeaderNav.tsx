@@ -11,7 +11,7 @@ const navigation = [
   { label: "About Us", href: "/about-us" },
   { label: "Services", href: "/services" },
   { label: "News & Events", href: "/news-and-updates" },
-  { label: "Customer Reviews", href: "/customer-reviews" },
+  { label: "Clients", href: "/clients" },
   { label: "Contact Us", href: "/contact" },
 ];
 
