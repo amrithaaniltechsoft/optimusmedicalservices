@@ -27,10 +27,17 @@ export async function DynamicPageHero({
     return null;
   }
 
+  const rawTitle = hero.title?.trim() || "";
+  const title =
+    pageKey === "news-and-updates" &&
+    (rawTitle === "News & Updates." || rawTitle === "News & Updates")
+      ? "News & Achievements"
+      : rawTitle;
+
   return (
     <PageHero
       eyebrow={hero.eyebrow?.trim() || ""}
-      title={hero.title?.trim() || ""}
+      title={title}
       description={hero.description?.trim() || ""}
       image={hero.image_url?.trim() || undefined}
       rightSlot={rightSlot}
