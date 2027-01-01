@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { Button } from "@/components/ui/Button";
 import { formatShortPhone } from "@/lib/contact-format";
 import type { HeaderServiceLink } from "@/components/global/HeaderNav";
 
@@ -46,12 +45,6 @@ export function FooterContent({
             <p className="mt-1.5 text-md leading-6 text-optimus-ink">
               Connect with our team for claims verification &amp; insights.
             </p>
-
-            <div className="mt-6">
-              <Button href="/contact" variant="secondary" size="md">
-                Get a free quote
-              </Button>
-            </div>
           </div>
 
           <div className="lg:col-span-3 xl:col-span-2">
@@ -80,7 +73,6 @@ export function FooterContent({
             </h3>
             <ul className="space-y-3.5 text-md font-bold text-optimus-ink">
               <li><Link href="/about-us" className="transition hover:text-optimus-ink">About Us</Link></li>
-              <li><Link href="/about-us#about" className="transition hover:text-optimus-ink">Our Story</Link></li>
               <li><Link href="/customer-reviews" className="transition hover:text-optimus-ink">Customer Reviews</Link></li>
               <li><Link href="/services" className="transition hover:text-optimus-ink">Our Expertise</Link></li>
             </ul>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 
 export interface CompanyScaleStat {
@@ -15,7 +14,6 @@ export interface CompanyScaleData {
   eyebrow: string;
   title: string;
   description: string;
-  buttonLabel: string;
   stats: CompanyScaleStat[];
 }
 
@@ -82,7 +80,6 @@ export function CompanyScale({
   eyebrow,
   title,
   description,
-  buttonLabel,
   stats,
 }: CompanyScaleData) {
   return (
@@ -110,12 +107,6 @@ export function CompanyScale({
               <p className="text-sm leading-6 text-white/75">
                 {description}
               </p>
-            )}
-
-            {buttonLabel && (
-              <Button href="/about-us" variant="primary" size="md">
-                {buttonLabel}
-              </Button>
             )}
           </div>
         </ScrollParallax>

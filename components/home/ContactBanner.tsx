@@ -1,13 +1,10 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
 import { ScrollParallax } from "@/components/ui/ScrollMotion";
 
 export interface ContactBannerData {
   eyebrow: string;
   heading: string;
   description: string;
-  buttonLabel: string;
-  buttonHref: string;
   imageSrc: string;
   imageAlt: string;
 }
@@ -16,8 +13,6 @@ export function ContactBanner({
   eyebrow,
   heading,
   description,
-  buttonLabel,
-  buttonHref,
   imageSrc,
   imageAlt,
 }: ContactBannerData) {
@@ -45,7 +40,7 @@ export function ContactBanner({
             <div className="pointer-events-none absolute -right-20 -top-40 size-[500px] rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-10 -top-28 size-[350px] rounded-full border border-white/10" />
 
-            <div className="relative flex w-full flex-col justify-between gap-7 sm:gap-10 md:flex-row md:items-end lg:gap-6 xl:gap-10">
+            <div className="relative w-full">
               <div className="max-w-xl">
                 {eyebrow && (
                   <p className="section-kicker mb-3 !text-white sm:mb-4">
@@ -61,17 +56,6 @@ export function ContactBanner({
                   </p>
                 )}
               </div>
-
-              {buttonLabel && buttonHref && (
-                <Button
-                  href={buttonHref}
-                  variant="primary"
-                  size="lg"
-                  className="w-full shrink-0 sm:w-auto"
-                >
-                  {buttonLabel}
-                </Button>
-              )}
             </div>
           </div>
         </ScrollParallax>

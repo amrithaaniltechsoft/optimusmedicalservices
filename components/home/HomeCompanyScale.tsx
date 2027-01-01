@@ -10,7 +10,6 @@ interface CompanyScaleResponse {
     eyebrow?: string | null;
     title?: string | null;
     description?: string | null;
-    button_label?: string | null;
     stats?: Array<{
       target?: number | null;
       suffix?: string | null;
@@ -39,7 +38,6 @@ async function getCompanyScale(): Promise<CompanyScaleData | null> {
     eyebrow: scale.eyebrow?.trim() || "",
     title: scale.title?.trim() || "",
     description: scale.description?.trim() || "",
-    buttonLabel: scale.button_label?.trim() || "",
     stats,
   };
 }

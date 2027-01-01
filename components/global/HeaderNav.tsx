@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { formatShortPhone } from "@/lib/contact-format";
 
 const navigation = [
@@ -95,8 +94,8 @@ export function HeaderNav({
             </nav>
           </div>
 
-          <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5">
-            {displayPhone && phoneHref ? (
+          {displayPhone && phoneHref ? (
+            <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5">
               <a
                 href={phoneHref}
                 aria-label={`Call ${displayPhone}`}
@@ -114,12 +113,8 @@ export function HeaderNav({
                   </span>
                 </span>
               </a>
-            ) : null}
-
-            <Button href="/contact" variant="primary" size="md">
-              Get a free quote
-            </Button>
-          </div>
+            </div>
+          ) : null}
 
           <button
             onClick={() => setOpen(!open)}
@@ -210,15 +205,6 @@ export function HeaderNav({
                     <span>{displayPhone} · 24/7 Support</span>
                   </a>
                 ) : null}
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="md"
-                  onClick={() => setOpen(false)}
-                  className="mt-4 w-full"
-                >
-                  Get a free quote
-                </Button>
               </div>
             </motion.nav>
           )}

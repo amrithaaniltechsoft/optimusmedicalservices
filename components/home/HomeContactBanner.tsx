@@ -9,8 +9,6 @@ interface ContactBannerResponse {
     eyebrow?: string | null;
     heading?: string | null;
     description?: string | null;
-    button_label?: string | null;
-    button_href?: string | null;
     image_url?: string | null;
     image_alt?: string | null;
   } | null;
@@ -29,8 +27,6 @@ async function getContactBanner(): Promise<ContactBannerData | null> {
     eyebrow: banner.eyebrow?.trim() || "",
     heading: banner.heading?.trim() || "",
     description: banner.description?.trim() || "",
-    buttonLabel: banner.button_label?.trim() || "",
-    buttonHref: banner.button_href?.trim() || "",
     imageSrc: banner.image_url?.trim() || "",
     imageAlt: banner.image_alt?.trim() || "",
   };
