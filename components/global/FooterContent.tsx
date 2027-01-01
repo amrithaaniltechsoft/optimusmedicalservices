@@ -9,6 +9,8 @@ import type { HeaderServiceLink } from "@/components/global/HeaderNav";
 export function FooterContent({
   phone,
   phoneHref,
+  phone2,
+  phone2Href,
   email,
   address,
   services = [],
@@ -16,12 +18,15 @@ export function FooterContent({
 }: {
   phone?: string;
   phoneHref?: string;
+  phone2?: string;
+  phone2Href?: string;
   email?: string;
   address?: string;
   services?: HeaderServiceLink[];
   year?: number;
 }) {
   const displayPhone = formatShortPhone(phone);
+  const displayPhone2 = formatShortPhone(phone2);
 
   return (
     <footer className="relative overflow-hidden bg-gray-100 text-optimus-ink">
@@ -98,6 +103,17 @@ export function FooterContent({
                   <a href={phoneHref} className="transition hover:text-optimus-ink">
                     {displayPhone}
                   </a>
+                </li>
+              ) : null}
+              {displayPhone2 ? (
+                <li>
+                  {phone2Href ? (
+                    <a href={phone2Href} className="transition hover:text-optimus-ink">
+                      {displayPhone2}
+                    </a>
+                  ) : (
+                    <span>{displayPhone2}</span>
+                  )}
                 </li>
               ) : null}
               {email ? (

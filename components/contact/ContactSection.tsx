@@ -117,19 +117,29 @@ export function ContactSection({
                     </div>
                   )}
 
-                  {details.phone && (
+                  {(details.phone || details.phone2) && (
                     <div className="flex items-start gap-4">
                       <Phone className="mt-1 shrink-0 text-white" size={20} />
                       <div className="min-w-0">
                         <h3 className="font-display text-base font-semibold text-white">
                           Phone
                         </h3>
-                        <a
-                          href={details.phoneHref || "#"}
-                          className="mt-1 block break-words text-sm !text-white/80 transition hover:!text-white"
-                        >
-                          {details.phone}
-                        </a>
+                        {details.phone && (
+                          <a
+                            href={details.phoneHref || "#"}
+                            className="mt-1 block break-words text-sm !text-white/80 transition hover:!text-white"
+                          >
+                            {details.phone}
+                          </a>
+                        )}
+                        {details.phone2 && (
+                          <a
+                            href={details.phone2Href || "#"}
+                            className="mt-1 block break-words text-sm !text-white/80 transition hover:!text-white"
+                          >
+                            {details.phone2}
+                          </a>
+                        )}
                       </div>
                     </div>
                   )}

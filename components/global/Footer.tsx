@@ -21,6 +21,8 @@ async function FooterWithContact() {
     <FooterContent
       phone={details?.phone}
       phoneHref={details?.phoneHref}
+      phone2={details?.phone2}
+      phone2Href={details?.phone2Href}
       email={details?.email}
       address={details?.address}
       services={services.map((service) => ({
