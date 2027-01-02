@@ -33,7 +33,7 @@ export function HeaderNav({
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-optimus-ink px-4 py-2.5 shadow-lg backdrop-blur-xl sm:px-6 sm:py-3 xl:px-7 xl:py-3.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-optimus-ink/10 bg-[#FBF8F1]/95 px-4 py-2.5 shadow-lg backdrop-blur-xl sm:px-6 sm:py-3 xl:px-7 xl:py-3.5">
           <div className="flex items-center gap-6 xl:gap-10">
             <Link
               href="/"
@@ -55,7 +55,7 @@ export function HeaderNav({
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="nav-link whitespace-nowrap text-[13px] font-semibold !text-white transition hover:!text-white/80 xl:text-sm"
+                  className="nav-link whitespace-nowrap text-[13px] font-semibold !text-optimus-ink transition hover:!text-optimus-blue xl:text-sm"
                 >
                   {item.label}
                 </Link>
@@ -68,16 +68,16 @@ export function HeaderNav({
               <a
                 href={phoneHref}
                 aria-label={`Call ${displayPhone}`}
-                className="group flex items-center gap-3 rounded-xl border border-white/15 p-1.5 transition hover:border-white/30 hover:bg-white/10 xl:px-3 xl:py-1.5"
+                className="group flex items-center gap-3 rounded-xl border border-optimus-ink/15 bg-white/75 p-1.5 transition hover:border-optimus-ink/30 hover:bg-white xl:px-3 xl:py-1.5"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-optimus-green text-white transition-transform duration-200 group-hover:scale-105">
                   <PhoneCall size={15} />
                 </span>
                 <span className="hidden flex-col whitespace-nowrap leading-tight xl:flex">
-                  <span className="text-sm font-semibold text-white">
+                  <span className="text-sm font-semibold text-optimus-ink">
                     {displayPhone}
                   </span>
-                  <span className="flex items-center gap-1.5 text-[11px] text-white/70">
+                  <span className="flex items-center gap-1.5 text-[11px] text-optimus-muted">
                     We are online 24/7
                   </span>
                 </span>
@@ -89,7 +89,7 @@ export function HeaderNav({
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
-            className="relative z-50 flex size-11 items-center justify-center rounded-full bg-white/10 text-white lg:hidden"
+            className="relative z-50 flex size-11 items-center justify-center rounded-full bg-optimus-ink/5 text-optimus-ink transition hover:bg-optimus-ink/10 lg:hidden"
           >
             {open ? <X size={23} /> : <Menu size={23} />}
           </button>
@@ -101,7 +101,7 @@ export function HeaderNav({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mx-3 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-optimus-ink/10 bg-white shadow-xl sm:mx-6 lg:hidden"
+              className="mx-3 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-optimus-ink/10 bg-[#FBF8F1] shadow-xl sm:mx-6 lg:hidden"
             >
               <div className="flex flex-col px-5 pb-6 pt-2 sm:px-6">
                 {navigation.map((item, index) => (
