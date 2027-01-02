@@ -12,7 +12,7 @@ export function ServicesList({ services }: { services: ServiceRecord[] }) {
   }
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-white pt-14 pb-0 sm:pt-20 sm:pb-2 lg:pt-24 lg:pb-2">
       <SteppedConnectorLine />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-14">
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
