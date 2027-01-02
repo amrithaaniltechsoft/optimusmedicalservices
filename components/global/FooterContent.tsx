@@ -88,7 +88,7 @@ export function FooterContent({
               Insights
             </h3>
             <ul className="space-y-3.5 text-md font-bold text-optimus-ink">
-              <li><Link href="/news-and-updates" className="transition hover:text-optimus-ink">News &amp; Events</Link></li>
+              <li><Link href="/news-and-updates" className="transition hover:text-optimus-ink">News &amp; Achievements</Link></li>
               <li><Link href="/contact" className="transition hover:text-optimus-ink">Claims Guide</Link></li>
             </ul>
           </div>

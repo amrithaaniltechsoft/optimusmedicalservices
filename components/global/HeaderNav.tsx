@@ -10,7 +10,7 @@ import { formatShortPhone } from "@/lib/contact-format";
 const navigation = [
   { label: "About Us", href: "/about-us" },
   { label: "Services", href: "/services" },
-  { label: "News & Events", href: "/news-and-updates" },
+  { label: "News & Achievements", href: "/news-and-updates" },
   { label: "Clients", href: "/clients" },
   { label: "Contact Us", href: "/contact" },
 ];

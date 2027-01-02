@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { NewsArticleCard } from "@/components/news/NewsArticleCard";
 import { NewsDetailGallery } from "@/components/news/NewsDetailGallery";
 import { ServiceStickyCard } from "@/components/services/ServiceStickyCard";
 import { hasHtmlTags, sanitizeRichHtml } from "@/lib/sanitize-html";
@@ -65,34 +65,13 @@ export function NewsDetailContent({
               </Link>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
               {relatedArticles.map((other) => (
-                <Link
+                <NewsArticleCard
                   key={other.slug}
-                  href={`/news-and-updates/${other.slug}`}
-                  className="group block overflow-hidden rounded-3xl border border-optimus-ink/10 bg-white"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-optimus-blue-light">
-                    {other.image ? (
-                      <Image
-                        src={other.image}
-                        alt={other.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-optimus-muted">
-                      <span>{other.category}</span>
-                      <span>{other.date}</span>
-                    </div>
-                    <h3 className="font-display mt-2.5 text-base font-semibold leading-snug text-optimus-ink transition group-hover:text-optimus-blue">
-                      {other.title}
-                    </h3>
-                  </div>
-                </Link>
+                  article={other}
+                  cardClassName="bg-white"
+                />
               ))}
             </div>
           </div>
